@@ -273,7 +273,7 @@ document.getElementById('replay').addEventListener('click',function(){var v=this
 document.querySelectorAll('details.faq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details.faq').forEach(function(o){if(o!==d)o.open=false;});});});
 var f=document.getElementById('modulo');
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Invio in corso…';
-fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json();}).then(function(j){if(j.success){f.hidden=true;var g=document.getElementById('grazie');g.hidden=false;g.style.display='flex';}else{throw j;}}).catch(function(){document.getElementById('errore').hidden=false;b.disabled=false;b.textContent='Invia la richiesta →';});});
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json();}).then(function(j){if(j.success){f.style.display='none';var g=document.getElementById('grazie');g.hidden=false;g.style.display='flex';}else{throw j;}}).catch(function(){document.getElementById('errore').hidden=false;b.disabled=false;b.textContent='Invia la richiesta →';});});
 </script>
 </body>
 </html>
