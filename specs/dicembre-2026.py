@@ -9,12 +9,14 @@ HT = "#smallbusiness #webdesign #socialmediamarketing #sitiweb #piccoleimprese"
 P = []
 
 
-def post(id, date, pillar, slug, rubric, slides, en, it, fb_en, fb_it, title, ht=HT, label=None):
+def post(id, date, pillar, slug, rubric, slides, en, it, fb_en, fb_it, title, ht=HT, label=None, size=None):
     spec = {"post": slug, "rubric": rubric, "slides": slides}
     if label:
         spec["label"] = label
     elif rubric == "behind":
         spec["label"] = "Behind the lab"
+    if size:
+        spec["size"] = size
     json.dump(spec, open(os.path.join(H, slug + ".json"), "w"), indent=1, ensure_ascii=False)
     P.append(dict(id=id, date=date, pillar=pillar, slug=slug, n=len(slides), en=en, it=it, fb_en=fb_en, fb_it=fb_it, title=title, hashtags=ht))
 
@@ -105,14 +107,14 @@ post(12, "2026-12-14", "Dal portfolio", "portfolio-allyoucanwedding", "portfolio
 
 post(13, "2026-12-15", "Consiglio pratico", "consiglio-foto-vere", "tip", [
     {"type": "cover", "num": "02", "title": "Real photos *beat stock photos.*"},
-    {"type": "text", "eyebrow": "Why it matters", "title": "People want to see *your work.*", "text": "A photo of a job you actually did says more than any picture downloaded from the web."},
+    {"type": "text", "eyebrow": "Why it matters", "title": "People want to see *your work.*", "text": "A photo of a job you actually did says more than any picture downloaded from the web.", "visual": "stock-vs-real"},
     {"type": "list", "title": "Five photos *worth taking.*", "items": ["Before and after", "Your workspace", "Your tools or materials", "A detail up close", "You at work, if you like"]},
     {"type": "cta", "title": "We turn your photos *into posts.*", "text": "Website and socials, updated together.\nFree, no-obligation quote."}],
     "Tip: real photos beat stock photos.\n\nPeople want to see your work, not a picture downloaded from the web. Before and after, your workspace, your tools, a detail up close: a phone photo of something you really did is worth more than a perfect image that isn't yours.\n\nSend them to us and we turn them into posts. ayositelab.com (link in bio).",
     "Consiglio: le foto vere battono le foto di repertorio.\n\nLe persone vogliono vedere il tuo lavoro, non un'immagine scaricata dal web. Prima e dopo, il tuo spazio di lavoro, i tuoi attrezzi, un dettaglio da vicino: una foto fatta col telefono a un lavoro vero vale più di un'immagine perfetta che non è tua.\n\nMandacele e le trasformiamo in post. ayositelab.com (link in bio).",
     "Which photo of your work would you post first?", "Quale foto del tuo lavoro pubblicheresti per prima?",
     "Real photos beat stock photos: a tip for small businesses",
-    "#smallbusinesstips #photography #socialmediatips #sitiweb #piccoleimprese")
+    "#smallbusinesstips #photography #socialmediatips #sitiweb #piccoleimprese", size="big")
 
 post(14, "2026-12-16", "Come gira il cerchio", "cerchio-02-creiamo", "circle", [
     {"type": "cover", "step": 2, "title": "Then *we create everything.*", "sub": "Step 02 of the circle."},

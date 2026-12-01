@@ -123,6 +123,23 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .pill{align-self:flex-start;background:var(--or);color:var(--ink);font-weight:700;font-size:44px;padding:26px 44px;border-radius:70px}
 .orange .pill,.cta.orange .pill{background:var(--ink);color:var(--cr)}
 .mail{font:500 36px GM,monospace}
+/* variante "big": meno vuoto, testo piu grande */
+.big h1{font-size:150px}.big h2{font-size:124px}.big p{font-size:54px}
+.big .num{font-size:440px}.f916.big .num{font-size:480px}
+.big .eye{font-size:32px}
+.big .items{gap:0}.big .items div{font-size:58px;grid-template-columns:120px 1fr;padding:26px 0;border-top:3px solid rgba(17,17,17,.15)}
+.big .items div:last-child{border-bottom:3px solid rgba(17,17,17,.15)}
+.big .items div::before{font-size:40px}
+.big .pill{font-size:54px;padding:30px 52px}.big .mail{font-size:42px}
+.big.cover .body{justify-content:flex-end}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vs div{aspect-ratio:1/1;border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center}
+.vs .stock{background:#DCD8D0}.vs .real{background:var(--ink)}
+.vs svg{width:52%}
+.vs b{position:absolute;left:20px;top:20px;font:500 26px GM,monospace;letter-spacing:.08em;padding:10px 18px;border-radius:30px}
+.vs .stock b{background:#F0EEE9;color:#8a857c;text-decoration:line-through}
+.vs .real b{background:var(--or);color:var(--ink)}
+.f916 .vs{gap:24px}
 """
 
 
@@ -191,6 +208,10 @@ def steps_svg(active, w, h):
     return "".join(out)
 
 
+STOCK_SVG = '<svg viewBox="0 0 100 80"><rect x="2" y="2" width="96" height="76" rx="6" fill="none" stroke="#A9A39A" stroke-width="4"/><circle cx="72" cy="24" r="8" fill="#A9A39A"/><path d="M6 72 L36 36 L56 58 L68 46 L94 72 Z" fill="#A9A39A"/></svg>'
+REAL_SVG = '<svg viewBox="0 0 100 80"><path d="M10 22 H30 L38 10 H62 L70 22 H90 V72 H10 Z" fill="none" stroke="#FF5B1F" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="46" r="16" fill="none" stroke="#FF5B1F" stroke-width="5"/><circle cx="50" cy="46" r="6" fill="#FF5B1F"/></svg>'
+
+
 def slide(spec, s, i, n, fmt, base):
     rub = spec["rubric"]
     label, theme = RUBRICS[rub]
@@ -235,7 +256,11 @@ def slide(spec, s, i, n, fmt, base):
                 body = f'<div class="eye">{e(s.get("eyebrow","Did you know?"))}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
                 deco = '<div class="ring"></div>'
     elif t == "text":
-        body = (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
+        vis = ""
+        if s.get("visual") == "stock-vs-real":
+            vis = (f'<div class="vs"><div class="stock"><b>STOCK</b>{STOCK_SVG}</div>'
+                   f'<div class="real"><b>YOURS</b>{REAL_SVG}</div></div>')
+        body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
         body = f'<h2>{rich(s["title"])}</h2><div class="items">{items}</div>'
@@ -255,6 +280,8 @@ def slide(spec, s, i, n, fmt, base):
                 f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
         if theme == "cream":
             deco = '<div class="ring"></div>'
+    if spec.get("size") == "big":
+        theme += " big"
     pg = f"{i} / {n}" if n > 1 else ""
     if t == "cover" and n > 1:
         pg = "Swipe →"
