@@ -98,7 +98,9 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .qmark{position:absolute;font-weight:700;color:var(--or);line-height:1;z-index:1}
 .f45 .qmark{font-size:860px;right:-150px;top:330px}
 .f916 .qmark{font-size:1100px;right:-180px;top:820px}
-.faq .body h1{position:relative;z-index:2;max-width:720px}
+.faq.cover .body{justify-content:flex-end;gap:28px;padding-bottom:60px}
+.qm{font-weight:700;color:var(--or);line-height:.74;letter-spacing:-.05em;align-self:flex-end;font-size:520px;margin-bottom:auto}
+.f916 .qm{font-size:700px}
 .prices{display:flex;flex-wrap:wrap;gap:18px}.prices span{border:3px solid var(--ink);border-radius:60px;padding:16px 30px;font-weight:700;font-size:40px}
 /* circle */
 .circ{position:relative;align-self:flex-start}
@@ -218,8 +220,7 @@ def slide(spec, s, i, n, fmt, base):
             txt = f'<div style="display:grid;gap:30px"><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") + "</div>"
             body = f'<div class="split">{txt}{ph}</div>' if not tall else f'<div class="split">{ph}{txt}</div>'
         elif rub == "faq":
-            deco = '<div class="qmark">?</div>'
-            body = f'<div class="eye">{e(s.get("eyebrow","Question"))}</div><h1>{rich(s["title"])}</h1>'
+            body = '<div class="qm">?</div>' + f'<div class="eye">{e(s.get("eyebrow","Question"))}</div><h1>{rich(s["title"])}</h1>'
         elif rub == "packages":
             body = (f'<h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") +
                     ('<div class="prices">' + "".join(f"<span>{e(x)}</span>" for x in s.get("prices", [])) + "</div>" if s.get("prices") else ""))
