@@ -1,2 +1,5 @@
 out/
 __pycache__/
+video/out/
+video/clips/
+video/voce/
