@@ -187,6 +187,21 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .ol u.h{height:22px;width:80%;background:#FF5B1F;opacity:1}.ol u.sh{width:55%}
 .ol .scr i{margin-top:auto;height:34%;border-radius:10px;background:#FF5B1F}
 .f916 .ol{width:820px}
+.bub{position:relative;height:420px;flex:none}
+.big.cover .body>.bub{margin-top:0}.big.cover .body>.bub+*{margin-top:auto}
+.f45 .bub{height:330px}.f45 .bub div{width:270px;height:220px;font-size:120px;border-radius:50px}.f45 .bub .b2{left:210px;top:90px}
+.bub div{position:absolute;width:330px;height:270px;border-radius:60px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:150px;letter-spacing:-.03em}
+.bub div::after{content:"";position:absolute;bottom:-40px;width:0;height:0;border:40px solid transparent}
+.bub .b1{left:0;top:0;background:var(--ink);color:#F0EEE9}.bub .b1::after{left:70px;border-top-color:var(--ink);border-bottom:0}
+.bub .b2{left:250px;top:120px;background:var(--or);color:var(--ink)}.bub .b2::after{right:70px;border-top-color:var(--or);border-bottom:0}
+.cap2{display:grid;gap:18px}
+.cap2 div{background:#fff;border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border:3px solid rgba(17,17,17,.1)}
+.cap2 b{font:500 26px GM,monospace;letter-spacing:.08em;color:var(--or)}
+.cap2 u{display:block;height:14px;border-radius:7px;background:var(--ink);opacity:.75;text-decoration:none}.cap2 u.sh{width:55%}
+.cap2 .it{margin-left:80px}
+.wel{display:flex;flex-wrap:wrap;gap:16px}
+.wel span{font-weight:700;font-size:46px;padding:16px 30px;border-radius:50px;border:4px solid var(--ink)}
+.wel .w0{background:var(--ink);color:#F0EEE9}.wel .w1{background:var(--or);border-color:var(--or)}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -264,6 +279,18 @@ REAL_SVG = '<svg viewBox="0 0 100 80"><path d="M10 22 H30 L38 10 H62 L70 22 H90 
 ENV_SVG = '<svg viewBox="0 0 100 72"><rect x="3" y="3" width="94" height="66" rx="8" fill="#111"/><path d="M8 10 L50 42 L92 10" fill="none" stroke="#FF5B1F" stroke-width="6" stroke-linejoin="round"/></svg>'
 
 
+def extra_vis(name):
+    if name == "bubbles":
+        return ('<div class="bub"><div class="b1">EN</div><div class="b2">IT</div></div>')
+    if name == "caption-two":
+        return ('<div class="cap2"><div><b>EN</b><u></u><u></u><u class="sh"></u></div>'
+                '<div class="it"><b>IT</b><u></u><u></u><u class="sh"></u></div></div>')
+    if name == "welcome":
+        w = ["Welcome", "Benvenuti", "Bienvenue", "Willkommen", "Bienvenidos"]
+        return '<div class="wel">' + "".join(f'<span class="w{k}">{x}</span>' for k, x in enumerate(w)) + '</div>'
+    return ""
+
+
 def slide(spec, s, i, n, fmt, base):
     rub = spec["rubric"]
     label, theme = RUBRICS[rub]
@@ -330,6 +357,8 @@ def slide(spec, s, i, n, fmt, base):
                 return (f'<div class="{cls}"><div class="bar"><b>{lab}</b></div><div class="scr"><u class="h"></u><u></u><u class="sh"></u>'
                         f'<i></i></div></div>')
             vis = '<div class="ol">' + mock("web", "WEBSITE") + mock("ph", "INSTAGRAM") + mock("ph", "FACEBOOK") + '</div>'
+        if not vis:
+            vis = extra_vis(s.get("visual", ""))
         body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + (f'<h2 class="huge">' if spec.get("size") == "big" and len(s["title"].replace("*", "")) <= 14 else '<h2>') + f'{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
@@ -352,6 +381,8 @@ def slide(spec, s, i, n, fmt, base):
                 f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
         if theme == "cream" or spec.get("size") == "big":
             deco = '<div class="ring"></div>'
+    if t == "cover" and s.get("visual"):
+        body = extra_vis(s["visual"]) + body
     if spec.get("size") == "big":
         theme += " big"
     pg = f"{i} / {n}" if n > 1 else ""

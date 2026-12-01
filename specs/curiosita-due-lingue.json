@@ -5,18 +5,21 @@
   {
    "type": "cover",
    "eyebrow": "Behind the lab",
-   "title": "Why we write *in two languages.*"
+   "title": "Why we write *in two languages.*",
+   "visual": "bubbles"
   },
   {
    "type": "text",
    "eyebrow": "Our posts",
    "title": "English first, *Italian right after.*",
-   "text": "We speak to customers in Italy and abroad, and we make websites and socials in both languages."
+   "visual": "caption-two",
+   "text": "We speak to people in Italy and abroad, and we make websites and socials in both languages."
   },
   {
    "type": "text",
    "eyebrow": "Your business",
    "title": "Your customers *may not speak Italian.*",
+   "visual": "welcome",
    "text": "If you work with tourists or clients from abroad, your website can speak their language too."
   },
   {

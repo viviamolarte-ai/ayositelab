@@ -158,12 +158,12 @@ post(17, "2026-12-19", "I pacchetti", "pacchetto-sito-social", "packages", [
     "Website + Social from €490: one look everywhere")
 
 post(18, "2026-12-20", "Prima e dopo / curiosità", "curiosita-due-lingue", "behind", [
-    {"type": "cover", "eyebrow": "Behind the lab", "title": "Why we write *in two languages.*"},
-    {"type": "text", "eyebrow": "Our posts", "title": "English first, *Italian right after.*", "text": "We speak to customers in Italy and abroad, and we make websites and socials in both languages."},
-    {"type": "text", "eyebrow": "Your business", "title": "Your customers *may not speak Italian.*", "text": "If you work with tourists or clients from abroad, your website can speak their language too."},
+    {"type": "cover", "eyebrow": "Behind the lab", "title": "Why we write *in two languages.*", "visual": "bubbles"},
+    {"type": "text", "eyebrow": "Our posts", "title": "English first, *Italian right after.*", "visual": "caption-two", "text": "We speak to people in Italy and abroad, and we make websites and socials in both languages."},
+    {"type": "text", "eyebrow": "Your business", "title": "Your customers *may not speak Italian.*", "visual": "welcome", "text": "If you work with tourists or clients from abroad, your website can speak their language too."},
     CTA],
-    "Behind the lab: why our posts are in two languages.\n\nWe work with clients in Italy and abroad, so we write in English first and Italian right after. We can do the same for you: if you work with tourists or foreign customers, your website and socials can speak their language too.\n\nayositelab.com (link in bio).",
-    "Dietro le quinte: perché i nostri post sono in due lingue.\n\nLavoriamo con clienti in Italia e all'estero, quindi scriviamo prima in inglese e subito dopo in italiano. Possiamo farlo anche per te: se lavori con turisti o clienti stranieri, il tuo sito e i tuoi social possono parlare anche la loro lingua.\n\nayositelab.com (link in bio).",
+    "Behind the lab: why our posts are in two languages.\n\nWe speak to people in Italy and abroad, so we write in English first and Italian right after. We can do the same for you: if you work with tourists or foreign customers, your website and socials can speak their language too.\n\nayositelab.com (link in bio).",
+    "Dietro le quinte: perché i nostri post sono in due lingue.\n\nParliamo a persone in Italia e all'estero, quindi scriviamo prima in inglese e subito dopo in italiano. Possiamo farlo anche per te: se lavori con turisti o clienti stranieri, il tuo sito e i tuoi social possono parlare anche la loro lingua.\n\nayositelab.com (link in bio).",
     "Do you have customers from abroad?", "Hai clienti che arrivano dall'estero?",
     "Why we write in English and Italian",
     "#multilingual #smallbusiness #webdesign #sitiweb #piccoleimprese")
