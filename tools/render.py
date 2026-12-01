@@ -166,6 +166,16 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .f45.big.social.cover h1{font-size:88px}
 .f45.big.social.cover .split>.phone{align-self:start}
 .f45.big.social.cover .split>:first-child{padding-bottom:10px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-bottom:30px}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:58px;height:14px;background:var(--or);border-radius:7px}
+.tl div{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.tl i{width:116px;height:116px;border-radius:50%;background:var(--bg,#F0EEE9);border:6px solid var(--ink);display:flex;align-items:center;justify-content:center;font:500 36px GM,monospace;font-style:normal;color:var(--ink);background:#F0EEE9}
+.tl .on i{background:var(--ink);color:var(--or)}
+.tl span{font-weight:700;font-size:32px;text-align:center;line-height:1.15}
+.big.text .body{justify-content:space-between}
+.big.text .body>.eye{margin-top:auto}
+.big .huge{font-size:210px;line-height:.95}
+.big.text .tl{margin-bottom:0}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -300,7 +310,11 @@ def slide(spec, s, i, n, fmt, base):
             looks = [("lk1", "PREVIEW"), ("lk2", "RESULTS"), ("lk3", "ARTICLE"), ("lk4", "REPORT")]
             vis = '<div class="looks">' + "".join(
                 f'<i class="{c}"><b>{x}</b><u></u><u></u><u class="sh"></u></i>' for c, x in looks) + '</div>'
-        body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
+        if s.get("visual") == "timeline":
+            st = [("01", "Your email"), ("02", "First draft"), ("03", "Your yes"), ("04", "Live")]
+            vis = '<div class="tl">' + "".join(
+                f'<div class="{"on" if k == 3 else ""}"><i>{n}</i><span>{e(x)}</span></div>' for k, (n, x) in enumerate(st)) + '</div>'
+        body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + (f'<h2 class="huge">' if spec.get("size") == "big" and len(s["title"].replace("*", "")) <= 14 else '<h2>') + f'{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
         body = f'<h2>{rich(s["title"])}</h2><div class="items">{items}</div>'

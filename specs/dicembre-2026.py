@@ -139,7 +139,7 @@ post(15, "2026-12-17", "Dal portfolio: i social", "social-calcioallday", "social
 
 post(16, "2026-12-18", "Domande frequenti", "faq-tempi", "faq", [
     {"type": "cover", "title": "How long *does it take?*"},
-    {"type": "text", "eyebrow": "Short answer", "title": "*A few days.*", "text": "The first draft arrives within a few days. Your website goes live as soon as you approve texts and photos."},
+    {"type": "text", "eyebrow": "Short answer", "title": "*A few days.*", "visual": "timeline", "text": "The first draft arrives within a few days. Your website goes live as soon as you approve texts and photos."},
     {"type": "list", "title": "What *speeds it up.*", "items": ["Your logo, if you have one", "A few photos of your work", "Your opening hours", "Your contacts", "The services you want to show"]},
     CTA],
     "How long does it take? A few days.\n\nThe first draft of your website arrives within a few days, and it goes live as soon as you approve texts and photos. Having your logo, a few photos, your opening hours and your contacts ready makes it even quicker.\n\nFree quote at ayositelab.com (link in bio).",
