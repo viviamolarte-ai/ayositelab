@@ -191,7 +191,7 @@ post(20, "2026-12-22", "Consiglio pratico", "consiglio-contatti", "tip", [
 
 post(21, "2026-12-23", "Come gira il cerchio", "cerchio-03-approvi", "circle", [
     {"type": "cover", "step": 3, "title": "Then *you approve.*", "sub": "Step 03 of the circle."},
-    {"type": "text", "eyebrow": "Step 03", "title": "A preview, *then a yes.*", "text": "You get a preview and reply with a yes. Or tell us what to change."},
+    {"type": "text", "eyebrow": "Step 03", "title": "A preview, *then a yes.*", "visual": "preview-yes", "text": "You get a preview and reply with a yes. Or tell us what to change."},
     {"type": "list", "title": "What you *can ask.*", "items": ["Change a word", "Swap a photo", "Move the date", "Skip a network", "Start again"]},
     {"type": "steps", "active": 3, "title": "Next: *it goes out everywhere.*"},
     CTA],

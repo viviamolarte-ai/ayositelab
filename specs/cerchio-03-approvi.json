@@ -12,6 +12,7 @@
    "type": "text",
    "eyebrow": "Step 03",
    "title": "A preview, *then a yes.*",
+   "visual": "preview-yes",
    "text": "You get a preview and reply with a yes. Or tell us what to change."
   },
   {

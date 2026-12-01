@@ -213,6 +213,13 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .tapb i.on{background:var(--or);color:var(--ink)}
 .tapb svg{width:58%}
 .f916 .tapb{width:840px}
+.pyes{display:flex;flex-direction:column;gap:22px}
+.pyes .pv{width:62%;background:#fff;border-radius:26px 26px 26px 6px;padding:22px;display:flex;flex-direction:column;gap:12px;border:3px solid rgba(17,17,17,.1)}
+.pyes .pv b{font:500 22px GM,monospace;letter-spacing:.08em;color:var(--or)}
+.pyes .pv i{height:150px;border-radius:14px;background:var(--ink)}
+.pyes u{display:block;height:13px;border-radius:7px;background:var(--ink);opacity:.7;text-decoration:none}.pyes u.sh{width:55%}
+.pyes .ans{align-self:flex-end;background:var(--or);color:var(--ink);font-weight:700;font-size:54px;padding:24px 40px;border-radius:40px 40px 6px 40px}
+.f916 .pyes{width:840px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -315,6 +322,9 @@ def extra_vis(name):
         ]
         return '<div class="tapb">' + "".join(
             f'<i class="{"on" if k == 0 else ""}"><svg viewBox="0 0 100 100">{x}</svg></i>' for k, x in enumerate(ic)) + '</div>'
+    if name == "preview-yes":
+        return ('<div class="pyes"><div class="pv"><b>PREVIEW</b><i></i><u></u><u class="sh"></u></div>'
+                '<div class="ans">Yes, go ahead.</div></div>')
     return ""
 
 
@@ -393,7 +403,7 @@ def slide(spec, s, i, n, fmt, base):
     elif t == "steps":
         w, h = (840, 760) if tall else (900, 640)
         if spec.get("size") == "big":
-            w, h = (840, 1120) if tall else (900, 820)
+            w, h = (840, 900) if tall else (900, 820)
         body = f'<h2>{rich(s["title"])}</h2><div class="circ">{steps_svg(s.get("active",0), w, h, spec.get("size") == "big")}</div>'
     elif t == "package":
         items = "".join(f"<div>{rich(x)}</div>" for x in s.get("items", []))
