@@ -1,0 +1,38 @@
+{
+ "post": "cerchio-01-mail",
+ "rubric": "circle",
+ "slides": [
+  {
+   "type": "cover",
+   "step": 1,
+   "title": "It all starts *with an email.*",
+   "sub": "Step 01 of the circle."
+  },
+  {
+   "type": "text",
+   "eyebrow": "Step 01",
+   "title": "A photo before.\n*A photo after.*",
+   "text": "Starting a new project? Take a photo before you begin and one when it's done. Send both with a couple of lines, even from your phone."
+  },
+  {
+   "type": "list",
+   "title": "What to write *in those few lines.*",
+   "items": [
+    "What you did",
+    "How long it took",
+    "One detail you are proud of",
+    "What the customer said, if they agree",
+    "Whether you want more jobs like this"
+   ]
+  },
+  {
+   "type": "steps",
+   "active": 1,
+   "title": "Then the circle *keeps turning.*"
+  },
+  {
+   "type": "cta",
+   "title": "Ready to send *your first email?*"
+  }
+ ]
+}

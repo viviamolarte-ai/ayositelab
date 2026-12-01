@@ -170,7 +170,7 @@ def circle_svg(active, size, dark=False):
 
 def steps_svg(active, w, h):
     # cerchio con le quattro tappe e le etichette
-    c, cy, r = w * 0.5, h * 0.5, min(w, h) * 0.30
+    c, cy, r = w * 0.5, h * 0.5, min(w, h) * (0.24 if w > 860 else 0.2)
     pts = [(c, cy - r, "middle", 0, -1), (c + r, cy, "start", 1, 0), (c, cy + r, "middle", 0, 1), (c - r, cy, "end", -1, 0)]
     out = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
            f'<circle cx="{c}" cy="{cy}" r="{r}" fill="none" stroke="#FF5B1F" stroke-width="40"/>']
@@ -179,13 +179,13 @@ def steps_svg(active, w, h):
         out.append(f'<circle cx="{x}" cy="{y}" r="46" fill="{"#111" if on else "#F0EEE9"}" stroke="#111" stroke-width="4"/>')
         out.append(f'<text x="{x}" y="{y+15}" text-anchor="middle" font-family="GM" font-size="40" fill="{"#FF5B1F" if on else "#111"}">0{i}</text>')
         lines = STEPS[i - 1].split("\n")
-        lx, ly = x + dx * 70, y + dy * 90
+        lx, ly = x + dx * 62, y + dy * 84
         if dy == 0:
             ly = y - 20
         elif dy < 0:
             ly = y - 90 - 40 * (len(lines) - 1)
         for k, ln in enumerate(lines):
-            out.append(f'<text x="{lx}" y="{ly + k*42}" text-anchor="{anc}" font-family="G" font-weight="700" font-size="36" fill="#111">{e(ln)}</text>')
+            out.append(f'<text x="{lx}" y="{ly + k*36}" text-anchor="{anc}" font-family="G" font-weight="700" font-size="31" fill="#111">{e(ln)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -248,7 +248,7 @@ def slide(spec, s, i, n, fmt, base):
                 (f'<p>{rich(s["text"])}</p>' if s.get("text") else "") + (f'<div class="items">{items}</div>' if items else ""))
     elif t == "cta":
         body = (f'<h1>{rich(s.get("title","Shall we join *the circle?*"))}</h1>'
-                f'<p>{rich(s.get("text","Free, no-obligation quote. We reply within 24 hours."))}</p>'
+                f'<p>{rich(s.get("text","Free, no-obligation quote. We reply within 24\u00a0hours."))}</p>'
                 f'<div class="pill">{e(s.get("button","ayositelab.com"))}</div>'
                 f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
         if theme == "cream":
