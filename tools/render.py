@@ -208,6 +208,11 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .shelf b{display:block;height:8px;border-radius:4px;background:rgba(17,17,17,.35)}
 .shelf i:nth-child(odd){flex:1.25}.shelf i:nth-child(3n){flex:.8}
 .f916 .shelf{height:520px}
+.tapb{display:flex;justify-content:space-between;gap:14px}
+.tapb i{width:150px;height:150px;border-radius:50%;background:var(--ink);color:#F0EEE9;display:flex;align-items:center;justify-content:center}
+.tapb i.on{background:var(--or);color:var(--ink)}
+.tapb svg{width:58%}
+.f916 .tapb{width:840px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -299,6 +304,17 @@ def extra_vis(name):
                  ("#FF5B1F", 96), ("#3a3834", 80), ("#F0EEE9", 90), ("#FF5B1F", 74)]
         out = "".join(f'<i style="background:{c};height:{h}%"><b></b><b></b></i>' for c, h in books)
         return f'<div class="shelf">{out}</div>'
+    if name == "tap-buttons":
+        st = 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"'
+        ic = [
+            f'<path {st} d="M30 18 L42 18 L48 34 L40 40 Q46 56 60 62 L66 54 L82 60 L82 72 Q82 80 74 80 Q26 78 22 28 Q22 18 30 18 Z"/>',
+            f'<path {st} d="M20 24 H80 V66 H44 L30 80 V66 H20 Z"/>',
+            f'<rect x="16" y="26" width="68" height="48" rx="6" {st}/><path {st} d="M18 30 L50 54 L82 30"/>',
+            f'<path {st} d="M50 84 Q22 54 22 40 A28 28 0 0 1 78 40 Q78 54 50 84 Z"/><circle cx="50" cy="40" r="9" {st}/>',
+            f'<path {st} d="M28 16 H62 L76 30 V84 H28 Z"/><path {st} d="M38 46 H66 M38 60 H66 M38 74 H54"/>',
+        ]
+        return '<div class="tapb">' + "".join(
+            f'<i class="{"on" if k == 0 else ""}"><svg viewBox="0 0 100 100">{x}</svg></i>' for k, x in enumerate(ic)) + '</div>'
     return ""
 
 

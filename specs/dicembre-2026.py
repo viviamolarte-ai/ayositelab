@@ -180,7 +180,7 @@ post(19, "2026-12-21", "Dal portfolio", "portfolio-crescendobooks", "portfolio",
 
 post(20, "2026-12-22", "Consiglio pratico", "consiglio-contatti", "tip", [
     {"type": "cover", "num": "03", "title": "Make contacting you *one tap away.*"},
-    {"type": "text", "eyebrow": "Why it matters", "title": "Every extra step *is a reason to give up.*", "text": "On the phone, people want to call or write right away. If they have to search, they may move on."},
+    {"type": "text", "eyebrow": "Why it matters", "title": "Every extra step *is a reason to give up.*", "visual": "tap-buttons", "text": "On the phone, people want to call or write right away. If they have to search, they may move on."},
     {"type": "list", "title": "Five buttons *worth having.*", "items": ["Call", "WhatsApp", "Email", "Directions", "Request a quote"]},
     {"type": "cta", "title": "We set it up *for you.*", "text": "Website and socials, updated together.\nFree, no-obligation quote."}],
     "Tip: make contacting you one tap away.\n\nOn the phone, people want to call, write or find you right away. If your number is hidden at the bottom of a page, they may move on. Call, WhatsApp, email, directions and a quote request: five buttons worth having on your website.\n\nFree quote at ayositelab.com (link in bio).",
