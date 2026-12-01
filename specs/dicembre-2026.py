@@ -150,7 +150,7 @@ post(16, "2026-12-18", "Domande frequenti", "faq-tempi", "faq", [
 post(17, "2026-12-19", "I pacchetti", "pacchetto-sito-social", "packages", [
     {"type": "cover", "title": "Website and socials, *ready together.*", "sub": "Website + Social.", "prices": ["from €490"]},
     {"type": "package", "badge": "Most popular", "name": "Website + Social", "price": "from €490", "items": ["A multi-page website", "Instagram set up", "Facebook set up", "Your first posts ready to go", "A quote request form"]},
-    {"type": "text", "eyebrow": "Why together", "title": "One look, *everywhere.*", "text": "Website, Instagram and Facebook share the same colours and style, so customers recognise you wherever they find you."},
+    {"type": "text", "eyebrow": "Why together", "title": "One look, *everywhere.*", "visual": "one-look", "text": "Website, Instagram and Facebook share the same colours and style, so customers recognise you wherever they find you."},
     CTA],
     "Website and socials, ready together, from €490.\n\nOur most popular package: a multi-page website, Instagram and Facebook set up in the same style, your first posts ready to go and a quote request form. One look, wherever customers find you.\n\nFree, no-obligation quote at ayositelab.com (link in bio).",
     "Sito e social, pronti insieme, da 490 €.\n\nIl pacchetto più scelto: un sito di più pagine, Instagram e Facebook impostati nello stesso stile, i primi post pronti e un modulo per le richieste di preventivo. Un'unica immagine, ovunque ti trovino i clienti.\n\nPreventivo gratuito e senza impegno su ayositelab.com (link in bio).",

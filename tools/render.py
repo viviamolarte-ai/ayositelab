@@ -176,6 +176,17 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .big.text .body>.eye{margin-top:auto}
 .big .huge{font-size:210px;line-height:.95}
 .big.text .tl{margin-bottom:0}
+.packages .ring{border-color:var(--ink)}
+.ol{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:20px;align-items:end}
+.ol>div{background:var(--ink);border-radius:20px;padding:10px;display:flex;flex-direction:column}
+.ol .web{aspect-ratio:4/3.2}.ol .ph{aspect-ratio:9/16}
+.ol .bar{height:34px;display:flex;align-items:center;padding:0 8px}
+.ol .bar b{font:500 17px GM,monospace;letter-spacing:.06em;color:#F0EEE9}
+.ol .scr{flex:1;background:#F0EEE9;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ol u{display:block;height:12px;border-radius:6px;background:#111;opacity:.8;text-decoration:none}
+.ol u.h{height:22px;width:80%;background:#FF5B1F;opacity:1}.ol u.sh{width:55%}
+.ol .scr i{margin-top:auto;height:34%;border-radius:10px;background:#FF5B1F}
+.f916 .ol{width:820px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -314,6 +325,11 @@ def slide(spec, s, i, n, fmt, base):
             st = [("01", "Your email"), ("02", "First draft"), ("03", "Your yes"), ("04", "Live")]
             vis = '<div class="tl">' + "".join(
                 f'<div class="{"on" if k == 3 else ""}"><i>{n}</i><span>{e(x)}</span></div>' for k, (n, x) in enumerate(st)) + '</div>'
+        if s.get("visual") == "one-look":
+            def mock(cls, lab):
+                return (f'<div class="{cls}"><div class="bar"><b>{lab}</b></div><div class="scr"><u class="h"></u><u></u><u class="sh"></u>'
+                        f'<i></i></div></div>')
+            vis = '<div class="ol">' + mock("web", "WEBSITE") + mock("ph", "INSTAGRAM") + mock("ph", "FACEBOOK") + '</div>'
         body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + (f'<h2 class="huge">' if spec.get("size") == "big" and len(s["title"].replace("*", "")) <= 14 else '<h2>') + f'{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
@@ -334,7 +350,7 @@ def slide(spec, s, i, n, fmt, base):
                 f'<p>{rich(s.get("text","Free, no-obligation quote. We reply within 24\u00a0hours."))}</p>'
                 f'<div class="pill">{e(s.get("button","ayositelab.com"))}</div>'
                 f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
-        if theme == "cream" or (spec.get("size") == "big" and theme != "packages"):
+        if theme == "cream" or spec.get("size") == "big":
             deco = '<div class="ring"></div>'
     if spec.get("size") == "big":
         theme += " big"
