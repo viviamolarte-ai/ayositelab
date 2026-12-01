@@ -1,0 +1,12 @@
+{
+ "post": "modello-portfolio",
+ "rubric": "portfolio",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "lavori-calcioallday.jpg",
+   "url": "calcioallday.it",
+   "title": "A football portal that *never stops.*"
+  }
+ ]
+}

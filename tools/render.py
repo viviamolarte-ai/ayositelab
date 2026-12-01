@@ -1,0 +1,318 @@
+"""Grafiche dei post AyoSiteLab: ogni slide in due formati, 4:5 (1080x1350, Instagram e Facebook)
+e 9:16 (1080x1920, TikTok nativo, testi a sinistra di x=930 e tra y=130 e y=1510).
+
+Uso:   python3 tools/render.py specs/<file>.json OUT_DIR
+Esce:  OUT_DIR/<post>_45_<n>.jpg  e  OUT_DIR/<post>_916_<n>.jpg   (+ un controllo dei bordi)
+
+Spec:  {"post": "2026-12-07-portfolio-calcioallday", "rubric": "<rubrica>", "slides": [ {...}, ... ]}
+
+Rubriche (colori e copertina propri, una per giorno):
+  portfolio  lunedì     Dal portfolio            nero, schermo del sito
+  tip        martedì    Consiglio pratico        crema, numero arancio
+  circle     mercoledì  Come gira il cerchio     crema, cerchio arancio a quattro tappe
+  social     giovedì    Dal portfolio: i social  nero, telefono con un post vero
+  faq        venerdì    Domande frequenti        crema, domanda grande
+  packages   sabato     I pacchetti              arancio, prezzi «from»
+  behind     domenica   Prima e dopo / curiosità crema, due foto affiancate oppure «Did you know?»
+
+Tipi di slide:
+  cover     copertina della rubrica. Campi: title, sub, e secondo la rubrica:
+            portfolio: image, url  ·  tip: num  ·  circle: step (1-4)  ·  social: image
+            behind: before, after (foto vere del cliente) oppure nessuna foto = curiosità
+  text      title, text
+  list      title, items[] (meglio 5 voci, mai 3)
+  steps     il cerchio completo con le quattro tappe; campo active (1-4), title
+  package   name, price, text, items[], badge
+  cta       title, text, contact (default info@ayositelab.com)
+
+"image", "before", "after": percorso locale (relativo alla spec o a tools/assets) o URL https.
+"""
+import html, json, os, sys
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RUBRICS = {
+    "portfolio": ("From the portfolio", "dark"),
+    "tip": ("Practical tip", "cream"),
+    "circle": ("How the circle turns", "cream"),
+    "social": ("Portfolio · socials", "dark"),
+    "faq": ("You asked", "cream"),
+    "packages": ("The packages", "orange"),
+    "behind": ("Before & after", "cream"),
+}
+STEPS = ["You send\nan email", "We create\neverything", "You\napprove", "It goes out\neverywhere"]
+
+CSS = """
+@font-face{font-family:G;src:url(FONTS/geist-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:G;src:url(FONTS/geist-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(FONTS/geist-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:GM;src:url(FONTS/geist-mono-latin-500-normal.woff2);font-weight:500}
+:root{--cr:#F0EEE9;--ink:#111;--or:#FF5B1F;--mute:#55524C}
+*{box-sizing:border-box;margin:0}
+body{background:#777;margin:0}
+.s{width:1080px;position:relative;overflow:hidden;font-family:G,sans-serif}
+.f45{height:1350px}.f916{height:1920px}
+.cream{background:var(--cr);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cr)}
+.orange{background:var(--or);color:var(--ink)}
+.safe{position:absolute;display:flex;flex-direction:column;z-index:2}
+.f45 .safe{left:90px;right:90px;top:84px;bottom:76px}
+.f916 .safe{left:90px;right:150px;top:140px;bottom:410px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:20px;flex:none}
+.hd img{height:64px}
+.tag{font:500 24px GM,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--or);text-align:right}
+.orange .tag{color:var(--ink)}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;min-height:0;padding:30px 0}
+.ft{display:flex;justify-content:space-between;font:500 24px GM,monospace;letter-spacing:.04em;flex:none;opacity:.8}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1}
+h1{font-size:104px}h2{font-size:86px}
+h1 em,h2 em{font-style:normal;color:var(--or)}
+.orange h1 em,.orange h2 em{color:var(--cr)}
+p{font-size:42px;line-height:1.3;max-width:860px}
+.cream p{color:#2b2a27}.dark p{color:#CFCBC3}
+.eye{font:500 26px GM,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.orange .eye{color:var(--ink)}
+/* decorazione: l'anello del logo */
+.ring{position:absolute;border-radius:50%;border:78px solid var(--or);z-index:1}
+.f45 .ring{width:620px;height:620px;right:-300px;bottom:-300px}
+.f916 .ring{width:900px;height:900px;right:-260px;bottom:-470px}
+.f916 .ring.low{right:-200px;bottom:-560px}
+/* portfolio: schermo */
+.browser{border-radius:22px;overflow:hidden;background:#2a2926;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.browser .bar{height:54px;display:flex;align-items:center;gap:12px;padding:0 22px}
+.browser .bar i{width:15px;height:15px;border-radius:50%;background:#55524C}
+.browser .bar i:first-child{background:var(--or)}
+.browser .bar span{margin-left:18px;font:500 22px GM,monospace;color:#CFCBC3}
+.browser .shot{aspect-ratio:16/10;background-size:cover;background-position:top center}
+/* tip */
+.num{font-weight:700;font-size:300px;line-height:.8;letter-spacing:-.06em;color:var(--or)}
+.f916 .num{font-size:380px}
+/* social: telefono */
+.split{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:center}
+.phone{border-radius:56px;border:14px solid #2a2926;background:#000;padding:44px 0 50px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone .post{aspect-ratio:4/5;background-size:cover;background-position:center}
+.phone .ig{height:16px;margin:16px 18px 0;display:flex;gap:10px}.phone .ig i{width:16px;height:16px;border-radius:50%;border:2px solid #CFCBC3}
+.f916 .split{grid-template-columns:1fr;gap:56px}
+.f916 .phone{width:520px;margin:0 auto 0 0}
+/* faq */
+.qmark{position:absolute;font-weight:700;color:var(--or);line-height:1;z-index:1}
+.f45 .qmark{font-size:860px;right:-150px;top:330px}
+.f916 .qmark{font-size:1100px;right:-180px;top:820px}
+.faq .body h1{position:relative;z-index:2;max-width:720px}
+.prices{display:flex;flex-wrap:wrap;gap:18px}.prices span{border:3px solid var(--ink);border-radius:60px;padding:16px 30px;font-weight:700;font-size:40px}
+/* circle */
+.circ{position:relative;align-self:flex-start}
+.circ svg{display:block}
+/* before after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ba div{aspect-ratio:3/4;background-size:cover;background-position:center;border-radius:18px;position:relative}
+.ba b{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--cr);font:500 22px GM,monospace;padding:8px 14px;border-radius:30px;letter-spacing:.06em}
+.ba div:last-child b{background:var(--or);color:var(--ink)}
+/* list */
+.items{display:grid;gap:26px;counter-reset:n}
+.items div{display:grid;grid-template-columns:86px 1fr;font-size:40px;line-height:1.25;align-items:baseline}
+.items div::before{counter-increment:n;content:"0" counter(n);font:500 32px GM,monospace;color:var(--or)}
+.orange .items div::before{color:var(--ink)}
+/* package */
+.price{font-weight:700;font-size:150px;letter-spacing:-.05em;line-height:.9}
+.price small{font-size:52px;letter-spacing:-.02em;font-weight:500;margin-right:14px}
+.badge{align-self:flex-start;background:var(--ink);color:var(--cr);font:500 24px GM,monospace;letter-spacing:.08em;padding:12px 22px;border-radius:40px;text-transform:uppercase}
+.orange .items div{font-size:38px}
+/* cta */
+.pill{align-self:flex-start;background:var(--or);color:var(--ink);font-weight:700;font-size:44px;padding:26px 44px;border-radius:70px}
+.orange .pill,.cta.orange .pill{background:var(--ink);color:var(--cr)}
+.mail{font:500 36px GM,monospace}
+"""
+
+
+def e(s):
+    return html.escape(str(s or ""))
+
+
+def rich(s):
+    """*parola* diventa arancio; \n diventa a capo."""
+    out, on = "", False
+    for part in e(s).split("*"):
+        out += ("<em>" if on else "") + part + ("</em>" if on else "")
+        on = not on
+    return out.replace("\n", "<br>").replace("</em><em>", "")
+
+
+def url_of(src, base):
+    if not src:
+        return ""
+    if src.startswith("http"):
+        return src
+    for d in (base, os.path.join(HERE, "assets")):
+        p = os.path.join(d, src)
+        if os.path.exists(p):
+            return "file://" + os.path.abspath(p)
+    raise SystemExit("Immagine non trovata: " + src)
+
+
+def circle_svg(active, size, dark=False):
+    r = size * 0.36
+    c = size / 2
+    stroke = "#F0EEE9" if dark else "#111"
+    pts = [(c, c - r), (c + r, c), (c, c + r), (c - r, c)]
+    out = [f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
+           f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#FF5B1F" stroke-width="{size*0.07}"/>']
+    for i, (x, y) in enumerate(pts, 1):
+        on = i == active
+        rr = size * 0.085
+        fill = "#111" if on else "#F0EEE9"
+        txt = "#FF5B1F" if on else "#111"
+        out.append(f'<circle cx="{x}" cy="{y}" r="{rr}" fill="{fill}" stroke="{stroke}" stroke-width="4"/>')
+        out.append(f'<text x="{x}" y="{y + rr*0.36}" text-anchor="middle" font-family="GM" font-size="{rr*0.95}" fill="{txt}">0{i}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def steps_svg(active, w, h):
+    # cerchio con le quattro tappe e le etichette
+    c, cy, r = w * 0.5, h * 0.5, min(w, h) * 0.30
+    pts = [(c, cy - r, "middle", 0, -1), (c + r, cy, "start", 1, 0), (c, cy + r, "middle", 0, 1), (c - r, cy, "end", -1, 0)]
+    out = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+           f'<circle cx="{c}" cy="{cy}" r="{r}" fill="none" stroke="#FF5B1F" stroke-width="40"/>']
+    for i, (x, y, anc, dx, dy) in enumerate(pts, 1):
+        on = i == active
+        out.append(f'<circle cx="{x}" cy="{y}" r="46" fill="{"#111" if on else "#F0EEE9"}" stroke="#111" stroke-width="4"/>')
+        out.append(f'<text x="{x}" y="{y+15}" text-anchor="middle" font-family="GM" font-size="40" fill="{"#FF5B1F" if on else "#111"}">0{i}</text>')
+        lines = STEPS[i - 1].split("\n")
+        lx, ly = x + dx * 70, y + dy * 90
+        if dy == 0:
+            ly = y - 20
+        elif dy < 0:
+            ly = y - 90 - 40 * (len(lines) - 1)
+        for k, ln in enumerate(lines):
+            out.append(f'<text x="{lx}" y="{ly + k*42}" text-anchor="{anc}" font-family="G" font-weight="700" font-size="36" fill="#111">{e(ln)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def slide(spec, s, i, n, fmt, base):
+    rub = spec["rubric"]
+    label, theme = RUBRICS[rub]
+    theme = s.get("theme", theme)
+    t = s.get("type", "text")
+    tall = fmt == "916"
+    logo = {"dark": "logo-bianco.svg", "orange": "logo-nero.svg"}.get(theme, "logo.svg")
+    logo = "file://" + os.path.join(HERE, "assets", logo)
+    deco = ""
+    body = ""
+    if t == "cover":
+        if rub == "portfolio":
+            img = url_of(s.get("image"), base)
+            body = (f'<div class="browser"><div class="bar"><i></i><i></i><i></i><span>{e(s.get("url"))}</span></div>'
+                    f'<div class="shot" style="background-image:url(\'{img}\')"></div></div>'
+                    f'<h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else ""))
+        elif rub == "tip":
+            body = f'<div class="num">{e(s.get("num","01"))}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
+            deco = '<div class="ring low"></div>' if tall else ""
+        elif rub == "circle":
+            size = 520 if tall else 400
+            body = f'<div class="circ">{circle_svg(s.get("step",1), size)}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
+        elif rub == "social":
+            img = url_of(s.get("image"), base)
+            ph = f'<div class="phone"><div class="post" style="background-image:url(\'{img}\')"></div><div class="ig"><i></i><i></i><i></i></div></div>'
+            txt = f'<div style="display:grid;gap:30px"><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") + "</div>"
+            body = f'<div class="split">{txt}{ph}</div>' if not tall else f'<div class="split">{ph}{txt}</div>'
+        elif rub == "faq":
+            deco = '<div class="qmark">?</div>'
+            body = f'<div class="eye">{e(s.get("eyebrow","Question"))}</div><h1>{rich(s["title"])}</h1>'
+        elif rub == "packages":
+            body = (f'<h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") +
+                    ('<div class="prices">' + "".join(f"<span>{e(x)}</span>" for x in s.get("prices", [])) + "</div>" if s.get("prices") else ""))
+        elif rub == "behind":
+            if s.get("before") and s.get("after"):
+                b, a = url_of(s["before"], base), url_of(s["after"], base)
+                body = (f'<div class="ba"><div style="background-image:url(\'{b}\')"><b>BEFORE</b></div>'
+                        f'<div style="background-image:url(\'{a}\')"><b>AFTER</b></div></div><h2>{rich(s["title"])}</h2>')
+            else:
+                label = "Behind the lab"
+                body = f'<div class="eye">{e(s.get("eyebrow","Did you know?"))}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
+                deco = '<div class="ring"></div>'
+    elif t == "text":
+        body = (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
+    elif t == "list":
+        items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
+        body = f'<h2>{rich(s["title"])}</h2><div class="items">{items}</div>'
+    elif t == "steps":
+        w, h = (840, 760) if tall else (900, 640)
+        body = f'<h2>{rich(s["title"])}</h2><div class="circ">{steps_svg(s.get("active",0), w, h)}</div>'
+    elif t == "package":
+        items = "".join(f"<div>{rich(x)}</div>" for x in s.get("items", []))
+        price = e(s["price"]).replace("from ", "<small>from</small>")
+        body = ((f'<div class="badge">{e(s["badge"])}</div>' if s.get("badge") else "") +
+                f'<h2>{rich(s["name"])}</h2><div class="price">{price}</div>' +
+                (f'<p>{rich(s["text"])}</p>' if s.get("text") else "") + (f'<div class="items">{items}</div>' if items else ""))
+    elif t == "cta":
+        body = (f'<h1>{rich(s.get("title","Shall we join *the circle?*"))}</h1>'
+                f'<p>{rich(s.get("text","Free, no-obligation quote. We reply within 24 hours."))}</p>'
+                f'<div class="pill">{e(s.get("button","ayositelab.com"))}</div>'
+                f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
+        if theme == "cream":
+            deco = '<div class="ring"></div>'
+    pg = f"{i} / {n}" if n > 1 else ""
+    if t == "cover" and n > 1:
+        pg = "Swipe →"
+    return (f'<div class="s f{fmt} {theme} {rub} {t}" id="s{fmt}_{i}">{deco}<div class="safe">'
+            f'<div class="hd"><img src="{logo}"><span class="tag">{e(label)}</span></div>'
+            f'<div class="body">{body}</div>'
+            f'<div class="ft"><span>ayositelab.com</span><span>{e(pg)}</span></div></div></div>')
+
+
+FIT = """
+() => { const out=[];
+ for (const s of document.querySelectorAll('.s')) {
+   const b=s.querySelector('.body'); let k=0;
+   const big=[...b.querySelectorAll('h1,h2,.num,.price')];
+   while (b.scrollHeight > b.clientHeight + 1 && k < 30) {
+     for (const h of big) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize)*0.95)+'px';
+     for (const p of b.querySelectorAll('p,.items div')) p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*0.97)+'px';
+     k++; }
+   const sb=s.querySelector('.safe').getBoundingClientRect();
+   let bad=b.scrollHeight > b.clientHeight + 1;
+   for (const el of s.querySelectorAll('.safe *')) { const r=el.getBoundingClientRect();
+     if (r.width && (r.right>sb.right+1 || r.left<sb.left-1)) bad=true; }
+   out.push([s.id,k,bad]); }
+ return out; }
+"""
+
+
+def main(spec_path, out_dir):
+    spec = json.load(open(spec_path))
+    base = os.path.dirname(os.path.abspath(spec_path))
+    os.makedirs(out_dir, exist_ok=True)
+    n = len(spec["slides"])
+    parts = [slide(spec, s, i, n, f, base) for f in ("45", "916") for i, s in enumerate(spec["slides"], 1)]
+    css = CSS.replace("FONTS/", "file://" + os.path.join(HERE, "fonts") + "/")
+    page = os.path.join(out_dir, "_" + spec["post"] + ".html")
+    open(page, "w").write(f"<!doctype html><meta charset=utf-8><style>{css}</style>" + "".join(parts))
+    problems = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.goto("file://" + os.path.abspath(page))
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(500)
+        for sid, k, bad in pg.evaluate(FIT):
+            if bad:
+                problems.append(sid)
+        from PIL import Image
+        for f in ("45", "916"):
+            pg.set_viewport_size({"width": 1080, "height": 1350 if f == "45" else 1920})
+            for i in range(1, n + 1):
+                pg.evaluate("id => { for (const s of document.querySelectorAll('.s')) s.style.display = s.id === id ? '' : 'none'; window.scrollTo(0,0); }", f"s{f}_{i}")
+                pg.wait_for_timeout(150)
+                png = os.path.join(out_dir, f"_{f}_{i}.png")
+                pg.screenshot(path=png)
+                Image.open(png).convert("RGB").save(os.path.join(out_dir, f"{spec['post']}_{f}_{i}.jpg"), quality=90)
+                os.remove(png)
+        b.close()
+    os.remove(page)
+    print("OK" if not problems else "TESTO FUORI DAI BORDI: " + ", ".join(problems))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

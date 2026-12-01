@@ -1,0 +1,11 @@
+{
+ "post": "modello-circle",
+ "rubric": "circle",
+ "slides": [
+  {
+   "type": "cover",
+   "step": 1,
+   "title": "It all starts *with an email.*"
+  }
+ ]
+}

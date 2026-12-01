@@ -1,0 +1,6 @@
+{"post": "portfolio-calcioallday", "rubric": "portfolio", "slides": [
+ {"type": "cover", "image": "lavori-calcioallday.jpg", "url": "calcioallday.it", "title": "A football portal that *never stops.*"},
+ {"type": "text", "eyebrow": "The project", "title": "Results, standings and *a new article every day.*", "text": "CalcioAllDay is one of our own projects. Every day it runs the same method we offer small businesses."},
+ {"type": "list", "title": "What keeps it *turning.*", "items": ["A website with results and standings", "A new article every day", "Posts on Instagram, Facebook and TikTok", "A format made for each network", "Checks before anything goes live"]},
+ {"type": "cta", "title": "Want a website that *keeps up with you?*"}
+]}
