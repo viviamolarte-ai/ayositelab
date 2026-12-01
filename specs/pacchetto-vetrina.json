@@ -1,0 +1,36 @@
+{
+ "post": "pacchetto-vetrina",
+ "rubric": "packages",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "A website that *works on mobile.*",
+   "sub": "Showcase Website.",
+   "prices": [
+    "from €290"
+   ]
+  },
+  {
+   "type": "package",
+   "name": "Showcase Website",
+   "price": "from €290",
+   "text": "One page, everything that matters.",
+   "items": [
+    "Your services",
+    "Photos of your work",
+    "Contacts and WhatsApp",
+    "Map",
+    "First draft in a few days"
+   ]
+  },
+  {
+   "type": "text",
+   "eyebrow": "Who it's for",
+   "title": "For those *just starting out.*",
+   "text": "A clear page with what you do and how to reach you. Your first draft arrives within a few days."
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

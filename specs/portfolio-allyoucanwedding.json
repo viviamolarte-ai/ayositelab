@@ -1,0 +1,33 @@
+{
+ "post": "portfolio-allyoucanwedding",
+ "rubric": "portfolio",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "lavori-allyoucanwedding.jpg",
+   "url": "allyoucan.wedding",
+   "title": "Weddings, *all in one place.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "The project",
+   "title": "Music, photos, flowers *and more.*",
+   "text": "AllYouCanWedding is one of our own projects: wedding services with one contact for everything."
+  },
+  {
+   "type": "list",
+   "title": "What the site *does.*",
+   "items": [
+    "Presents every service",
+    "Shows real wedding photos",
+    "Explains the ready-made packages",
+    "Makes getting in touch easy",
+    "Looks great on mobile"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Want a website *that works?*"
+  }
+ ]
+}

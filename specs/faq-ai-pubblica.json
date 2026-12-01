@@ -1,0 +1,30 @@
+{
+ "post": "faq-ai-pubblica",
+ "rubric": "faq",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Does the AI *publish on its own?*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Short answer",
+   "title": "*Never.*",
+   "text": "We suggest texts and posts, you review them and decide. Nothing goes live without your OK."
+  },
+  {
+   "type": "list",
+   "title": "Who does *what.*",
+   "items": [
+    "AI drafts texts and graphics",
+    "A person checks every detail",
+    "You read the preview",
+    "You reply yes, or ask for changes",
+    "Only then does it go live"
+   ]
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

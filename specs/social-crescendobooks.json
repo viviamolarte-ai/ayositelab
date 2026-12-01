@@ -1,0 +1,33 @@
+{
+ "post": "social-crescendobooks",
+ "rubric": "social",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "../media/cb-uscito.jpg",
+   "title": "Christmas, *told on social.*",
+   "sub": "Crescendo Books, one of our own projects."
+  },
+  {
+   "type": "text",
+   "eyebrow": "The story",
+   "title": "One book, *many posts.*",
+   "text": "From the launch to the reading sheets for teachers, each post tells one part of the story."
+  },
+  {
+   "type": "list",
+   "title": "What the season *looked like.*",
+   "items": [
+    "Regular posts on Facebook",
+    "Seasonal content, like Christmas",
+    "Resources for teachers and families",
+    "A link back to the website",
+    "Christmas posts ready in advance"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Got a story *for the holidays?*"
+  }
+ ]
+}

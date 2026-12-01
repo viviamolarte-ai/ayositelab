@@ -1,0 +1,33 @@
+{
+ "post": "consiglio-gennaio",
+ "rubric": "tip",
+ "slides": [
+  {
+   "type": "cover",
+   "num": "04",
+   "title": "Plan January *before it starts.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why it matters",
+   "title": "Steady *beats sudden.*",
+   "text": "One post a week for months does more than ten posts in a week and then silence."
+  },
+  {
+   "type": "list",
+   "title": "Five ideas *for January.*",
+   "items": [
+    "Your opening hours after the holidays",
+    "A project you finished this year",
+    "A tip for your customers",
+    "Your plans for the new year",
+    "A thank you to your customers"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "We keep the rhythm *for you.*",
+   "text": "Website and socials, updated together.\nFree, no-obligation quote."
+  }
+ ]
+}

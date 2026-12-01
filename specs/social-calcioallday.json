@@ -1,0 +1,33 @@
+{
+ "post": "social-calcioallday",
+ "rubric": "social",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "../media/cad-anteprima.jpg",
+   "title": "Football, *every day on social.*",
+   "sub": "CalcioAllDay, one of our own projects."
+  },
+  {
+   "type": "text",
+   "eyebrow": "The design",
+   "title": "Different content, *different look.*",
+   "text": "Previews, results, articles and match reports each have their own design, so followers recognise them at a glance."
+  },
+  {
+   "type": "list",
+   "title": "What keeps it *on schedule.*",
+   "items": [
+    "A post every day",
+    "Fixed times for each type of content",
+    "Instagram, Facebook and TikTok",
+    "Vertical versions made for TikTok",
+    "Every post leads back to the website"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Want a page *that never goes quiet?*"
+  }
+ ]
+}

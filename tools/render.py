@@ -64,7 +64,8 @@ body{background:#777;margin:0}
 .orange .tag{color:var(--ink)}
 .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;min-height:0;padding:30px 0}
 .ft{display:flex;justify-content:space-between;font:500 24px GM,monospace;letter-spacing:.04em;flex:none;opacity:.8}
-h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
 h1{font-size:104px}h2{font-size:86px}
 h1 em,h2 em{font-style:normal;color:var(--or)}
 .orange h1 em,.orange h2 em{color:var(--cr)}
@@ -88,16 +89,16 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .num{font-weight:700;font-size:300px;line-height:.8;letter-spacing:-.06em;color:var(--or)}
 .f916 .num{font-size:380px}
 /* social: telefono */
-.split{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:center}
-.phone{border-radius:56px;border:14px solid #2a2926;background:#000;padding:44px 0 50px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.phone .post{aspect-ratio:4/5;background-size:cover;background-position:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;align-items:center}
+.phone{box-sizing:border-box;width:100%;border-radius:50px;border:12px solid #2a2926;background:#000;padding:44px 0 50px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone .post{aspect-ratio:4/5;background-size:contain;background-repeat:no-repeat;background-color:#0b0b0b;background-position:center}
 .phone .ig{height:16px;margin:16px 18px 0;display:flex;gap:10px}.phone .ig i{width:16px;height:16px;border-radius:50%;border:2px solid #CFCBC3}
 .f916 .split{grid-template-columns:1fr;gap:56px}
 .f916 .phone{width:520px;margin:0 auto 0 0}
 /* faq */
 .qmark{position:absolute;font-weight:700;color:var(--or);line-height:1;z-index:1}
 .f45 .qmark{font-size:780px;right:-110px;top:250px}
-.f916 .qmark{font-size:900px;right:-120px;top:930px}
+.f916 .qmark{font-size:800px;right:-110px;top:860px}
 .faq .body h1{position:relative;z-index:2;max-width:720px}
 .prices{display:flex;flex-wrap:wrap;gap:18px}.prices span{border:3px solid var(--ink);border-radius:60px;padding:16px 30px;font-weight:700;font-size:40px}
 /* circle */
@@ -194,6 +195,7 @@ def slide(spec, s, i, n, fmt, base):
     rub = spec["rubric"]
     label, theme = RUBRICS[rub]
     theme = s.get("theme", theme)
+    label = s.get("label", spec.get("label", label))
     t = s.get("type", "text")
     tall = fmt == "916"
     logo = {"dark": "logo-bianco.svg", "orange": "logo-nero.svg"}.get(theme, "logo.svg")
@@ -229,7 +231,7 @@ def slide(spec, s, i, n, fmt, base):
                 body = (f'<div class="ba"><div style="background-image:url(\'{b}\')"><b>BEFORE</b></div>'
                         f'<div style="background-image:url(\'{a}\')"><b>AFTER</b></div></div><h2>{rich(s["title"])}</h2>')
             else:
-                label = "Behind the lab"
+                label = s.get("label", spec.get("label", "Behind the lab"))
                 body = f'<div class="eye">{e(s.get("eyebrow","Did you know?"))}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
                 deco = '<div class="ring"></div>'
     elif t == "text":

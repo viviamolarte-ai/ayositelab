@@ -1,0 +1,33 @@
+{
+ "post": "consiglio-contatti",
+ "rubric": "tip",
+ "slides": [
+  {
+   "type": "cover",
+   "num": "03",
+   "title": "Make contacting you *one tap away.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why it matters",
+   "title": "Every extra step *is a reason to give up.*",
+   "text": "On the phone, people want to call or write right away. If they have to search, they may move on."
+  },
+  {
+   "type": "list",
+   "title": "Five buttons *worth having.*",
+   "items": [
+    "Call",
+    "WhatsApp",
+    "Email",
+    "Directions",
+    "Request a quote"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "We set it up *for you.*",
+   "text": "Website and socials, updated together.\nFree, no-obligation quote."
+  }
+ ]
+}

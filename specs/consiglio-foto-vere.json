@@ -1,0 +1,33 @@
+{
+ "post": "consiglio-foto-vere",
+ "rubric": "tip",
+ "slides": [
+  {
+   "type": "cover",
+   "num": "02",
+   "title": "Real photos *beat stock photos.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why it matters",
+   "title": "People want to see *your work.*",
+   "text": "A photo of a job you actually did says more than any picture downloaded from the web."
+  },
+  {
+   "type": "list",
+   "title": "Five photos *worth taking.*",
+   "items": [
+    "Before and after",
+    "Your workspace",
+    "Your tools or materials",
+    "A detail up close",
+    "You at work, if you like"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "We turn your photos *into posts.*",
+   "text": "Website and socials, updated together.\nFree, no-obligation quote."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "post": "pacchetto-sempre-aggiornato",
+ "rubric": "packages",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Posts every week, *without having to think about it.*",
+   "sub": "Always Up to Date.",
+   "prices": [
+    "from €49/month"
+   ]
+  },
+  {
+   "type": "package",
+   "name": "Always Up to Date",
+   "price": "from €49/month",
+   "items": [
+    "Posts every week",
+    "Website kept up to date",
+    "You approve with a message",
+    "Cancel anytime"
+   ]
+  },
+  {
+   "type": "text",
+   "eyebrow": "How it works",
+   "title": "You only *say yes.*",
+   "text": "We prepare posts and website updates, you approve with a message. When there's nothing to send, we keep the page alive with useful, genuine content."
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

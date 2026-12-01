@@ -1,0 +1,27 @@
+{
+ "post": "curiosita-persona-vera",
+ "rubric": "behind",
+ "slides": [
+  {
+   "type": "cover",
+   "eyebrow": "Behind the lab",
+   "title": "Behind every project, *a real person.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "How we work",
+   "title": "AI drafts. *People decide.*",
+   "text": "Our editorial team works alongside connected AI systems that write, design and double-check everything."
+  },
+  {
+   "type": "text",
+   "eyebrow": "And then",
+   "title": "You have *the last word.*",
+   "text": "A real person reads your emails and checks everything before it goes live. Nothing goes out without your OK."
+  },
+  {
+   "type": "cta"
+  }
+ ],
+ "label": "Behind the lab"
+}

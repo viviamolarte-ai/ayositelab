@@ -1,0 +1,27 @@
+{
+ "post": "curiosita-ayo-gioia",
+ "rubric": "behind",
+ "slides": [
+  {
+   "type": "cover",
+   "eyebrow": "Did you know?",
+   "title": "Ayo is a Yoruba word *that means joy.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why Ayo",
+   "title": "A website *you enjoy.*",
+   "text": "That's what we want to give you: not one more thing to worry about."
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why Lab",
+   "title": "People and AI, *working together.*",
+   "text": "We work like a laboratory. And a real person checks everything before it goes live."
+  },
+  {
+   "type": "cta"
+  }
+ ],
+ "label": "Behind the lab"
+}

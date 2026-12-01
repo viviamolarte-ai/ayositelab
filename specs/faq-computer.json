@@ -1,0 +1,30 @@
+{
+ "post": "faq-computer",
+ "rubric": "faq",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Do I need to be good *with computers?*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Short answer",
+   "title": "*No.*",
+   "text": "You send photos and a couple of lines by email, even from your phone. To approve, you just reply."
+  },
+  {
+   "type": "list",
+   "title": "What you *never* have to do.",
+   "items": [
+    "Learn a new app",
+    "Design the graphics",
+    "Write the captions",
+    "Choose the hashtags",
+    "Remember to post on time"
+   ]
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

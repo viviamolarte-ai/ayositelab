@@ -1,0 +1,33 @@
+{
+ "post": "social-allyoucanwedding",
+ "rubric": "social",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "../media/ayw-post-novembre.jpg",
+   "title": "Weddings, *on social.*",
+   "sub": "AllYouCanWedding, one of our own projects."
+  },
+  {
+   "type": "text",
+   "eyebrow": "The look",
+   "title": "One template, *every post.*",
+   "text": "The same colours and style on every post, so the page is recognisable at a glance."
+  },
+  {
+   "type": "list",
+   "title": "How the page *keeps going.*",
+   "items": [
+    "Three posts a week",
+    "Instagram, Facebook and TikTok",
+    "Real wedding photos, used with permission",
+    "Each network in its own format",
+    "Every post approved first"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Want your page *to keep going?*"
+  }
+ ]
+}

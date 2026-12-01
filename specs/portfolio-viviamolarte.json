@@ -1,0 +1,33 @@
+{
+ "post": "portfolio-viviamolarte",
+ "rubric": "portfolio",
+ "slides": [
+  {
+   "type": "cover",
+   "image": "lavori-viviamolarte.jpg",
+   "url": "viviamolarte.com",
+   "title": "Opera and music, *on the web.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "The project",
+   "title": "Concerts, school *and inclusion.*",
+   "text": "ViViAmol'Arte is one of our own projects: a cultural association for opera, concerts, a music school and inclusion."
+  },
+  {
+   "type": "list",
+   "title": "Inside *the association.*",
+   "items": [
+    "Presents the association",
+    "Lists concerts and events",
+    "Introduces the music school",
+    "Shares the inclusion projects",
+    "Easy to read on the phone"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Got a project *to share?*"
+  }
+ ]
+}

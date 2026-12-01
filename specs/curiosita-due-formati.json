@@ -1,0 +1,27 @@
+{
+ "post": "curiosita-due-formati",
+ "rubric": "behind",
+ "slides": [
+  {
+   "type": "cover",
+   "eyebrow": "Did you know?",
+   "title": "Every post is made *in two shapes.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "For the feed",
+   "title": "*4:5* for Instagram and Facebook.",
+   "text": "A vertical post takes up more of the screen than a square one."
+  },
+  {
+   "type": "text",
+   "eyebrow": "For vertical video",
+   "title": "*9:16* for TikTok, Shorts and stories.",
+   "text": "Full screen on the phone, with the text kept away from the buttons."
+  },
+  {
+   "type": "cta"
+  }
+ ],
+ "label": "Behind the lab"
+}

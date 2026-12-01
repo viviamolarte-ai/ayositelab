@@ -1,0 +1,37 @@
+{
+ "post": "cerchio-04-ovunque",
+ "rubric": "circle",
+ "slides": [
+  {
+   "type": "cover",
+   "step": 4,
+   "title": "And *it goes out everywhere.*",
+   "sub": "Step 04 of the circle."
+  },
+  {
+   "type": "text",
+   "eyebrow": "Step 04",
+   "title": "Website and socials, *in the same minute.*",
+   "text": "Every post leads back to your website, where customers get in touch."
+  },
+  {
+   "type": "list",
+   "title": "Where *it goes.*",
+   "items": [
+    "Your website gallery",
+    "Instagram",
+    "Facebook",
+    "YouTube Shorts or TikTok",
+    "A link back to your website"
+   ]
+  },
+  {
+   "type": "steps",
+   "active": 4,
+   "title": "And the circle *starts again.*"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

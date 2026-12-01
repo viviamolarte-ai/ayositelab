@@ -1,0 +1,56 @@
+{
+ "post": "pacchetti-tre-modi",
+ "rubric": "packages",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Three ways to *join the circle.*",
+   "sub": "Three packages, one circle.",
+   "prices": [
+    "from €290",
+    "from €490",
+    "from €49/month"
+   ]
+  },
+  {
+   "type": "package",
+   "name": "Showcase Website",
+   "price": "from €290",
+   "text": "One page that looks great on mobile too.",
+   "items": [
+    "Your services",
+    "Photos of your work",
+    "Contacts and WhatsApp",
+    "Map",
+    "First draft in a few days"
+   ]
+  },
+  {
+   "type": "package",
+   "badge": "Most popular",
+   "name": "Website + Social",
+   "price": "from €490",
+   "items": [
+    "A multi-page website",
+    "Instagram set up",
+    "Facebook set up",
+    "Your first posts ready to go",
+    "A quote request form"
+   ]
+  },
+  {
+   "type": "package",
+   "name": "Always Up to Date",
+   "price": "from €49/month",
+   "items": [
+    "Posts every week",
+    "Website kept up to date",
+    "You approve with a message",
+    "Cancel anytime"
+   ]
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

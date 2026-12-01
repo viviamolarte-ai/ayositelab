@@ -1,0 +1,30 @@
+{
+ "post": "faq-tempi",
+ "rubric": "faq",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "How long *does it take?*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Short answer",
+   "title": "*A few days.*",
+   "text": "The first draft arrives within a few days. Your website goes live as soon as you approve texts and photos."
+  },
+  {
+   "type": "list",
+   "title": "What *speeds it up.*",
+   "items": [
+    "Your logo, if you have one",
+    "A few photos of your work",
+    "Your opening hours",
+    "Your contacts",
+    "The services you want to show"
+   ]
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}
