@@ -23,5 +23,6 @@
    "type": "cta"
   }
  ],
- "label": "Behind the lab"
+ "label": "Behind the lab",
+ "size": "big"
 }

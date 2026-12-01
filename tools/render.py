@@ -131,7 +131,11 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .big .items div:last-child{border-bottom:3px solid rgba(17,17,17,.15)}
 .big .items div::before{font-size:40px}
 .big .pill{font-size:54px;padding:30px 52px}.big .mail{font-size:42px}
-.big.cover .body{justify-content:flex-end}
+.f916.big.circle.cover h1{font-size:134px}
+.big.cover .body{justify-content:flex-start}.big.cover .body>:first-child{margin-top:auto}
+.big.social.cover h1,.big.portfolio.cover h1{font-size:104px}
+.f45.big.behind.cover .ring{width:440px;height:440px;right:-220px;bottom:-220px;border-width:64px}
+.f45.big.behind.cover h1{max-width:760px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .vs div{aspect-ratio:1/1;border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center}
 .vs .stock{background:#DCD8D0}.vs .real{background:var(--ink)}

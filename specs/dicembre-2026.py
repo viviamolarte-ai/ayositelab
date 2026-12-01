@@ -15,8 +15,8 @@ def post(id, date, pillar, slug, rubric, slides, en, it, fb_en, fb_it, title, ht
         spec["label"] = label
     elif rubric == "behind":
         spec["label"] = "Behind the lab"
-    if size:
-        spec["size"] = size
+    if size or id >= 14:  # dal post 14: versione piu piena (Carlo, 1/12)
+        spec["size"] = "big"
     json.dump(spec, open(os.path.join(H, slug + ".json"), "w"), indent=1, ensure_ascii=False)
     P.append(dict(id=id, date=date, pillar=pillar, slug=slug, n=len(slides), en=en, it=it, fb_en=fb_en, fb_it=fb_it, title=title, hashtags=ht))
 
