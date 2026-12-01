@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Light,Geist,92,&H00E9EEF0,&H00E9EEF0,&H00111111,&H96000000,-1,0,0,0,100,100,-2,0,1,0,6,1,140,140,120,1
+Style: Dark,Geist,80,&H00111111,&H00111111,&H00111111,&H00000000,-1,0,0,0,100,100,-2,0,1,0,0,8,140,140,90,1
+Style: Small,Geist Medium,74,&H00111111,&H00111111,&H00111111,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,140,140,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.80,0:00:04.00,Light,,0,0,0,,{\fad(350,350)}You run your business.\N{\alpha&HFF&\t(1000,1400,\alpha&H00&)}{\c&H1F5BFF&}Every single day.
+Dialogue: 0,0:00:04.80,0:00:08.40,Light,,0,0,0,,{\fad(350,350)}Your online image\N{\c&H1F5BFF&}shouldn't be a second job.
+Dialogue: 0,0:00:14.00,0:00:17.20,Dark,,0,0,0,,{\fad(350,350)}Send us an email with two photos.
+Dialogue: 0,0:00:17.40,0:00:22.00,Dark,,0,0,0,,{\fad(350,350)}We turn it into a new page on your website\N{\c&H1F5BFF&}and a post for every social network.
+Dialogue: 0,0:00:38.20,0:00:40.40,Small,,0,0,0,,{\fad(350,350)\move(960,890,960,870,0,600)}Ayo means joy.

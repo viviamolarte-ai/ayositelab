@@ -152,12 +152,12 @@ function render(t){
   const rise=eo(p(t,2.0,2.9)),spread=eo(p(t,2.6,3.4));
   $('ph1').style.transform=`translate(${-60*spread}px,${-150*rise}px) rotate(${-8*spread}deg)`;
   $('ph2').style.transform=`translate(${60*spread}px,${-130*rise}px) rotate(${7*spread}deg)`;
-  const shrink=eio(p(t,3.4,4.6)),Rn=R-(R-(TALL?210:200))*shrink;
+  const shrink=eio(p(t,3.4,4.6)),Rn=R-(R-(TALL?165:200))*shrink;
   $('rc').setAttribute('r',Rn);$('glow').setAttribute('r',Rn);
   $('rc').style.strokeDasharray=2*Math.PI*Rn;if(t>1.3)$('rc').style.strokeDashoffset=0;
   const keys=['web','ig','yt','fb'];
-  const slots=TALL?[[-170,-600],[-170,560],[190,560],[170,-600]]:[[-700,0],[-385,0],[345,0],[650,0]];
-  const sc=TALL?.8:.85;
+  const slots=TALL?[[-355,-190],[-355,215],[355,215],[355,-190]]:[[-700,0],[-385,0],[345,0],[650,0]];
+  const sc=TALL?.56:.85;
   keys.forEach((k,i)=>{const a=p(t,3.6+i*.22,4.6+i*.22),[sx,sy]=slots[i];
    const fl=6*Math.sin((t+i)*1.6)*p(t,4.6,5.2);
    const fx=cx+sx*eo(a),fy=cy+sy*eo(a)+fl;
