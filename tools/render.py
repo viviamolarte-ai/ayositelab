@@ -75,7 +75,7 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 /* decorazione: l'anello del logo */
 .ring{position:absolute;border-radius:50%;border:78px solid var(--or);z-index:1}
 .f45 .ring{width:620px;height:620px;right:-300px;bottom:-300px}
-.f916 .ring{width:900px;height:900px;right:-260px;bottom:-470px}
+.f916 .ring{width:900px;height:900px;right:-200px;bottom:-560px}
 .f916 .ring.low{right:-200px;bottom:-560px}
 /* portfolio: schermo */
 .browser{border-radius:22px;overflow:hidden;background:#2a2926;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -132,7 +132,7 @@ def e(s):
 def rich(s):
     """*parola* diventa arancio; \n diventa a capo."""
     out, on = "", False
-    for part in e(s).split("*"):
+    for part in e(str(s or "").replace("'", "’")).split("*"):
         out += ("<em>" if on else "") + part + ("</em>" if on else "")
         on = not on
     return out.replace("\n", "<br>").replace("</em><em>", "")
