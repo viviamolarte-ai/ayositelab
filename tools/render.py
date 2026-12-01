@@ -153,6 +153,19 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .ef .t916{aspect-ratio:9/16;background:var(--ink);color:var(--or);width:72%}
 .ef .tweb{aspect-ratio:16/10;background:#DCD8D0;color:var(--ink)}
 .ef .tlang{aspect-ratio:16/10;border:4px solid var(--ink);color:var(--ink)}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.looks i{aspect-ratio:4/5;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;font-style:normal}
+.looks b{font:500 20px GM,monospace;letter-spacing:.06em;margin-bottom:auto}
+.looks u{display:block;height:14px;border-radius:7px;background:currentColor;opacity:.85;text-decoration:none}
+.looks u.sh{width:60%}
+.looks .lk1{background:#1F2A44;color:#F0EEE9}.looks .lk2{background:#1E5C3A;color:#F0EEE9}
+.looks .lk3{background:#F0EEE9;color:#111}.looks .lk4{background:#B4532F;color:#F0EEE9}
+.f916 .looks{grid-template-columns:repeat(2,1fr);width:620px}
+/* social cover piena (4:5): telefono grande a destra */
+.f45.big.social.cover .split{grid-template-columns:minmax(0,1fr) 400px;align-items:end;flex:1}
+.f45.big.social.cover h1{font-size:88px}
+.f45.big.social.cover .split>.phone{align-self:start}
+.f45.big.social.cover .split>:first-child{padding-bottom:10px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -283,6 +296,10 @@ def slide(spec, s, i, n, fmt, base):
                             [("t45", "4:5"), ("t916", "9:16"), ("tweb", "WEB"), ("tlang", "EN · IT")])
             vis = (f'<div class="ef"><div class="env">{ENV_SVG}</div><div class="arr">→</div>'
                    f'<div class="tiles">{tiles}</div></div>')
+        if s.get("visual") == "four-looks":
+            looks = [("lk1", "PREVIEW"), ("lk2", "RESULTS"), ("lk3", "ARTICLE"), ("lk4", "REPORT")]
+            vis = '<div class="looks">' + "".join(
+                f'<i class="{c}"><b>{x}</b><u></u><u></u><u class="sh"></u></i>' for c, x in looks) + '</div>'
         body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
@@ -303,7 +320,7 @@ def slide(spec, s, i, n, fmt, base):
                 f'<p>{rich(s.get("text","Free, no-obligation quote. We reply within 24\u00a0hours."))}</p>'
                 f'<div class="pill">{e(s.get("button","ayositelab.com"))}</div>'
                 f'<div class="mail">{e(s.get("contact","info@ayositelab.com"))}</div>')
-        if theme == "cream":
+        if theme == "cream" or (spec.get("size") == "big" and theme != "packages"):
             deco = '<div class="ring"></div>'
     if spec.get("size") == "big":
         theme += " big"

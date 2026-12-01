@@ -129,7 +129,7 @@ post(14, "2026-12-16", "Come gira il cerchio", "cerchio-02-creiamo", "circle", [
 
 post(15, "2026-12-17", "Dal portfolio: i social", "social-calcioallday", "social", [
     {"type": "cover", "image": "../media/cad-anteprima.jpg", "title": "Football, *every day on social.*", "sub": "CalcioAllDay, one of our own projects."},
-    {"type": "text", "eyebrow": "The design", "title": "Different content, *different look.*", "text": "Previews, results, articles and match reports each have their own design, so followers recognise them at a glance."},
+    {"type": "text", "eyebrow": "The design", "title": "Different content, *different look.*", "visual": "four-looks", "text": "Previews, results, articles and match reports each have their own design, so followers recognise them at a glance."},
     {"type": "list", "title": "What keeps it *on schedule.*", "items": ["A post every day", "Fixed times for each type of content", "Instagram, Facebook and TikTok", "Vertical versions made for TikTok", "Every post leads back to the website"]},
     {"type": "cta", "title": "Want a page *that never goes quiet?*"}],
     "A football page that posts every day.\n\nCalcioAllDay is one of our own projects. Previews, results, articles and match reports each have their own design and a fixed time, with vertical versions made for TikTok. Every post leads back to the website.\n\nWant a page that never goes quiet? Free quote at ayositelab.com (link in bio).",
