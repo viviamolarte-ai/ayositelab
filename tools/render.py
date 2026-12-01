@@ -144,6 +144,18 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .vs .stock b{background:#F0EEE9;color:#8a857c;text-decoration:line-through}
 .vs .real b{background:var(--or);color:var(--ink)}
 .f916 .vs{gap:24px}
+.ef{display:grid;grid-template-columns:300px 80px 1fr;align-items:center;gap:20px}
+.ef .env svg{width:100%;display:block}
+.ef .arr{font-weight:700;font-size:110px;color:var(--or);text-align:center;line-height:1}
+.ef .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.ef i{display:flex;align-items:flex-end;justify-content:flex-start;border-radius:16px;padding:14px;font:500 24px GM,monospace;font-style:normal;letter-spacing:.06em}
+.ef .t45{aspect-ratio:4/5;background:var(--or);color:var(--ink)}
+.ef .t916{aspect-ratio:9/16;background:var(--ink);color:var(--or);width:72%}
+.ef .tweb{aspect-ratio:16/10;background:#DCD8D0;color:var(--ink)}
+.ef .tlang{aspect-ratio:16/10;border:4px solid var(--ink);color:var(--ink)}
+/* cta piena */
+.f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
+.f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
 """
 
 
@@ -190,9 +202,9 @@ def circle_svg(active, size, dark=False):
     return "".join(out)
 
 
-def steps_svg(active, w, h):
+def steps_svg(active, w, h, big=False):
     # cerchio con le quattro tappe e le etichette
-    c, cy, r = w * 0.5, h * 0.5, min(w, h) * (0.24 if w > 860 else 0.2)
+    c, cy, r = w * 0.5, h * 0.5, (min(w / 2 - 290, h * 0.3) if big else min(w, h) * (0.24 if w > 860 else 0.2))
     pts = [(c, cy - r, "middle", 0, -1), (c + r, cy, "start", 1, 0), (c, cy + r, "middle", 0, 1), (c - r, cy, "end", -1, 0)]
     out = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
            f'<circle cx="{c}" cy="{cy}" r="{r}" fill="none" stroke="#FF5B1F" stroke-width="40"/>']
@@ -207,13 +219,15 @@ def steps_svg(active, w, h):
         elif dy < 0:
             ly = y - 90 - 40 * (len(lines) - 1)
         for k, ln in enumerate(lines):
-            out.append(f'<text x="{lx}" y="{ly + k*36}" text-anchor="{anc}" font-family="G" font-weight="700" font-size="31" fill="#111">{e(ln)}</text>')
+            out.append(f'<text x="{lx}" y="{ly + k*(42 if big else 36)}" text-anchor="{anc}" font-family="G" font-weight="700" font-size="{36 if big else 31}" fill="#111">{e(ln)}</text>')
     out.append("</svg>")
     return "".join(out)
 
 
 STOCK_SVG = '<svg viewBox="0 0 100 80"><rect x="2" y="2" width="96" height="76" rx="6" fill="none" stroke="#A9A39A" stroke-width="4"/><circle cx="72" cy="24" r="8" fill="#A9A39A"/><path d="M6 72 L36 36 L56 58 L68 46 L94 72 Z" fill="#A9A39A"/></svg>'
 REAL_SVG = '<svg viewBox="0 0 100 80"><path d="M10 22 H30 L38 10 H62 L70 22 H90 V72 H10 Z" fill="none" stroke="#FF5B1F" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="46" r="16" fill="none" stroke="#FF5B1F" stroke-width="5"/><circle cx="50" cy="46" r="6" fill="#FF5B1F"/></svg>'
+
+ENV_SVG = '<svg viewBox="0 0 100 72"><rect x="3" y="3" width="94" height="66" rx="8" fill="#111"/><path d="M8 10 L50 42 L92 10" fill="none" stroke="#FF5B1F" stroke-width="6" stroke-linejoin="round"/></svg>'
 
 
 def slide(spec, s, i, n, fmt, base):
@@ -237,7 +251,7 @@ def slide(spec, s, i, n, fmt, base):
             body = f'<div class="num">{e(s.get("num","01"))}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
             deco = '<div class="ring low"></div>' if tall else ""
         elif rub == "circle":
-            size = 520 if tall else 400
+            size = (640 if tall else 520) if spec.get("size") == "big" else (520 if tall else 400)
             body = f'<div class="circ">{circle_svg(s.get("step",1), size)}</div><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "")
         elif rub == "social":
             img = url_of(s.get("image"), base)
@@ -264,13 +278,20 @@ def slide(spec, s, i, n, fmt, base):
         if s.get("visual") == "stock-vs-real":
             vis = (f'<div class="vs"><div class="stock"><b>STOCK</b>{STOCK_SVG}</div>'
                    f'<div class="real"><b>YOURS</b>{REAL_SVG}</div></div>')
+        if s.get("visual") == "email-formats":
+            tiles = "".join(f'<i class="{c}"><span>{e(x)}</span></i>' for c, x in
+                            [("t45", "4:5"), ("t916", "9:16"), ("tweb", "WEB"), ("tlang", "EN · IT")])
+            vis = (f'<div class="ef"><div class="env">{ENV_SVG}</div><div class="arr">→</div>'
+                   f'<div class="tiles">{tiles}</div></div>')
         body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h2>{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
     elif t == "list":
         items = "".join(f"<div>{rich(x)}</div>" for x in s["items"])
         body = f'<h2>{rich(s["title"])}</h2><div class="items">{items}</div>'
     elif t == "steps":
         w, h = (840, 760) if tall else (900, 640)
-        body = f'<h2>{rich(s["title"])}</h2><div class="circ">{steps_svg(s.get("active",0), w, h)}</div>'
+        if spec.get("size") == "big":
+            w, h = (840, 1120) if tall else (900, 820)
+        body = f'<h2>{rich(s["title"])}</h2><div class="circ">{steps_svg(s.get("active",0), w, h, spec.get("size") == "big")}</div>'
     elif t == "package":
         items = "".join(f"<div>{rich(x)}</div>" for x in s.get("items", []))
         price = e(s["price"]).replace("from ", "<small>from</small>")

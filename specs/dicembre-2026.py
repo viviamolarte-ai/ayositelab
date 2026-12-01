@@ -118,7 +118,7 @@ post(13, "2026-12-15", "Consiglio pratico", "consiglio-foto-vere", "tip", [
 
 post(14, "2026-12-16", "Come gira il cerchio", "cerchio-02-creiamo", "circle", [
     {"type": "cover", "step": 2, "title": "Then *we create everything.*", "sub": "Step 02 of the circle."},
-    {"type": "text", "eyebrow": "Step 02", "title": "One email, *every format.*", "text": "Your email becomes a website update and a post made for each social network: the right format, text and design for each one."},
+    {"type": "text", "eyebrow": "Step 02", "title": "One email, *every format.*", "visual": "email-formats", "text": "Your email becomes a website update and a post made for each social network: the right format, text and design for each one."},
     {"type": "list", "title": "What we *prepare.*", "items": ["A new project in your website gallery", "A post for Instagram", "A post for Facebook", "A vertical version for Shorts", "Texts in English and Italian, if you want"]},
     {"type": "steps", "active": 2, "title": "Next: *you approve.*"},
     CTA],
