@@ -96,11 +96,9 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .f916 .phone{width:520px;margin:0 auto 0 0}
 /* faq */
 .qmark{position:absolute;font-weight:700;color:var(--or);line-height:1;z-index:1}
-.f45 .qmark{font-size:860px;right:-150px;top:330px}
-.f916 .qmark{font-size:1100px;right:-180px;top:820px}
-.faq.cover .body{justify-content:flex-end;gap:28px;padding-bottom:60px}
-.qm{font-weight:700;color:var(--or);line-height:.74;letter-spacing:-.05em;align-self:flex-end;font-size:520px;margin-bottom:auto}
-.f916 .qm{font-size:700px}
+.f45 .qmark{font-size:780px;right:-110px;top:250px}
+.f916 .qmark{font-size:900px;right:-120px;top:930px}
+.faq .body h1{position:relative;z-index:2;max-width:720px}
 .prices{display:flex;flex-wrap:wrap;gap:18px}.prices span{border:3px solid var(--ink);border-radius:60px;padding:16px 30px;font-weight:700;font-size:40px}
 /* circle */
 .circ{position:relative;align-self:flex-start}
@@ -220,7 +218,8 @@ def slide(spec, s, i, n, fmt, base):
             txt = f'<div style="display:grid;gap:30px"><h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") + "</div>"
             body = f'<div class="split">{txt}{ph}</div>' if not tall else f'<div class="split">{ph}{txt}</div>'
         elif rub == "faq":
-            body = '<div class="qm">?</div>' + f'<div class="eye">{e(s.get("eyebrow","Question"))}</div><h1>{rich(s["title"])}</h1>'
+            deco = '<div class="qmark">?</div>'
+            body = f'<div class="eye">{e(s.get("eyebrow","Question"))}</div><h1>{rich(s["title"])}</h1>'
         elif rub == "packages":
             body = (f'<h1>{rich(s["title"])}</h1>' + (f'<p>{rich(s["sub"])}</p>' if s.get("sub") else "") +
                     ('<div class="prices">' + "".join(f"<span>{e(x)}</span>" for x in s.get("prices", [])) + "</div>" if s.get("prices") else ""))
@@ -267,6 +266,11 @@ FIT = """
 () => { const out=[];
  for (const s of document.querySelectorAll('.s')) {
    const b=s.querySelector('.body'); let k=0;
+   const q=s.querySelector('.qmark'), qh=s.querySelector('.body h1');
+   if (q && qh) { const range=document.createRange(); range.selectNodeContents(q);
+     for (let j=0;j<40;j++){ const a=range.getBoundingClientRect(), t=qh.getBoundingClientRect();
+       const hit=!(a.right-a.width*0.12<t.left||a.left+a.width*0.12>t.right||a.bottom-a.height*0.12<t.top||a.top+a.height*0.12>t.bottom);
+       if(!hit)break; q.style.fontSize=(parseFloat(getComputedStyle(q).fontSize)*0.96)+'px';} }
    const big=[...b.querySelectorAll('h1,h2,.num,.price')];
    while (b.scrollHeight > b.clientHeight + 1 && k < 30) {
      for (const h of big) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize)*0.95)+'px';
