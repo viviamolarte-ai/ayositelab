@@ -170,7 +170,7 @@ post(18, "2026-12-20", "Prima e dopo / curiosità", "curiosita-due-lingue", "beh
 
 post(19, "2026-12-21", "Dal portfolio", "portfolio-crescendobooks", "portfolio", [
     {"type": "cover", "image": "lavori-crescendobooks.jpg", "url": "crescendobooks.it", "title": "Books for young readers, *online.*"},
-    {"type": "text", "eyebrow": "The project", "title": "A publisher *for children.*", "text": "Crescendo Books is one of our own projects: books for children and young readers, workbooks and resources for teachers."},
+    {"type": "text", "eyebrow": "The project", "title": "A publisher *for children.*", "visual": "shelf", "text": "Crescendo Books is one of our own projects: books for children and young readers, workbooks and resources for teachers."},
     {"type": "list", "title": "Inside *the bookshelf.*", "items": ["Presents every book", "Shows the right age for each one", "Offers a free colouring page", "Links to where to buy", "Easy to browse on the phone"]},
     {"type": "cta", "title": "Got something *to show online?*"}],
     "A website for a children's publisher.\n\nCrescendo Books is one of our own projects: books for children and young readers, workbooks and resources for teachers. The site presents every book with the right age, offers a free colouring page and links straight to where to buy.\n\nFree quote at ayositelab.com (link in bio).",

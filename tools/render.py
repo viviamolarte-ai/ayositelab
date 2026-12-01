@@ -202,6 +202,12 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .wel{display:flex;flex-wrap:wrap;gap:16px}
 .wel span{font-weight:700;font-size:46px;padding:16px 30px;border-radius:50px;border:4px solid var(--ink)}
 .wel .w0{background:var(--ink);color:#F0EEE9}.wel .w1{background:var(--or);border-color:var(--or)}
+.shelf{height:400px;display:flex;align-items:flex-end;gap:14px;border-bottom:14px solid #F0EEE9;padding:0 10px}
+.shelf i{flex:1;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:18px}
+.shelf i{flex-direction:column;align-items:stretch;gap:10px;padding:26px 12px 0}
+.shelf b{display:block;height:8px;border-radius:4px;background:rgba(17,17,17,.35)}
+.shelf i:nth-child(odd){flex:1.25}.shelf i:nth-child(3n){flex:.8}
+.f916 .shelf{height:520px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -288,6 +294,11 @@ def extra_vis(name):
     if name == "welcome":
         w = ["Welcome", "Benvenuti", "Bienvenue", "Willkommen", "Bienvenidos"]
         return '<div class="wel">' + "".join(f'<span class="w{k}">{x}</span>' for k, x in enumerate(w)) + '</div>'
+    if name == "shelf":
+        books = [("#FF5B1F", 92), ("#F0EEE9", 78), ("#6E6A63", 86), ("#F0EEE9", 70),
+                 ("#FF5B1F", 96), ("#3a3834", 80), ("#F0EEE9", 90), ("#FF5B1F", 74)]
+        out = "".join(f'<i style="background:{c};height:{h}%"><b></b><b></b></i>' for c, h in books)
+        return f'<div class="shelf">{out}</div>'
     return ""
 
 
