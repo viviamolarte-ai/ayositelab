@@ -249,6 +249,19 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .xm .sn i{position:absolute;border-radius:50%;background:#FF5B1F;opacity:.35}
 .f916 .xm{height:620px}
 .big.cover .body>.xm{margin-top:0}.big.cover .body>.xm+*{margin-top:auto}
+.pai{display:flex;align-items:center;gap:0;height:300px;flex:none}
+.pai div{height:100%}.pai svg{height:100%;display:block}
+.pai span{width:140px;border-top:10px dashed var(--ink);margin:0 10px}
+.big.cover .body>.pai{margin-top:0}.big.cover .body>.pai+*{margin-top:auto}
+.f916 .pai{height:320px}
+.drf{position:relative;height:380px;margin:18px 0 0 18px}
+.drf div{position:absolute;width:480px;height:300px;background:#fff;border-radius:24px;border:3px solid rgba(17,17,17,.12);padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(17,17,17,.08)}
+.drf b{font:500 24px GM,monospace;letter-spacing:.08em;color:var(--or)}
+.drf u{display:block;height:14px;border-radius:7px;background:var(--ink);opacity:.7;text-decoration:none}.drf u.sh{width:55%}
+.drf .d0{left:0;top:0;transform:rotate(-4deg)}.drf .d1{left:150px;top:30px;transform:rotate(2deg)}.drf .d2{left:300px;top:70px;transform:rotate(-1deg)}
+.f916 .drf div{width:440px}.f916 .drf .d2{left:260px}
+.chk{display:flex;align-items:center;gap:36px;height:260px}
+.chk svg{height:100%}.chk span{font-weight:700;font-size:200px;letter-spacing:-.04em;color:var(--or)}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -374,6 +387,21 @@ def extra_vis(name):
         snow = "".join(f'<i style="left:{x}%;top:{y}%;width:{r}px;height:{r}px"></i>' for x, y, r in
                        [(8, 6, 22), (30, 18, 14), (52, 4, 18), (70, 26, 12), (88, 10, 24), (18, 34, 12), (60, 40, 16), (92, 44, 14)])
         return f'<div class="xm"><div class="sn">{snow}</div>{tree}</div>'
+    if name == "person-ai":
+        person = ('<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#111"/>'
+                  '<circle cx="100" cy="78" r="34" fill="#F0EEE9"/><path d="M38 170 Q100 100 162 170 Z" fill="#F0EEE9"/></svg>')
+        chip = ('<svg viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="30" fill="#FF5B1F"/>'
+                + "".join(f'<rect x="{x}" y="0" width="14" height="22" rx="4" fill="#FF5B1F"/><rect x="{x}" y="178" width="14" height="22" rx="4" fill="#FF5B1F"/>' for x in (55, 93, 131))
+                + "".join(f'<rect x="0" y="{y}" width="22" height="14" rx="4" fill="#FF5B1F"/><rect x="178" y="{y}" width="22" height="14" rx="4" fill="#FF5B1F"/>' for y in (55, 93, 131))
+                + '<text x="100" y="124" text-anchor="middle" font-family="G" font-weight="700" font-size="72" fill="#111">AI</text></svg>')
+        return f'<div class="pai"><div>{chip}</div><span></span><div>{person}</div></div>'
+    if name == "drafts":
+        return ('<div class="drf">' + "".join(f'<div class="d{k}"><b>DRAFT 0{k+1}</b><u></u><u></u><u class="sh"></u></div>' for k in range(3))
+                + '</div>')
+    if name == "check":
+        return ('<div class="chk"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#111"/>'
+                '<path d="M55 104 L88 136 L148 70" fill="none" stroke="#FF5B1F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                '<span>OK</span></div>')
     return ""
 
 

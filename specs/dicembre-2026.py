@@ -228,9 +228,9 @@ post(24, "2026-12-26", "I pacchetti", "pacchetto-sempre-aggiornato", "packages",
     "Always Up to Date from €49/month: posts every week")
 
 post(25, "2026-12-27", "Prima e dopo / curiosità", "curiosita-persona-vera", "behind", [
-    {"type": "cover", "eyebrow": "Behind the lab", "title": "Behind every project, *a real person.*"},
-    {"type": "text", "eyebrow": "How we work", "title": "AI drafts. *People decide.*", "text": "Our editorial team works alongside connected AI systems that write, design and double-check everything."},
-    {"type": "text", "eyebrow": "And then", "title": "You have *the last word.*", "text": "A real person reads your emails and checks everything before it goes live. Nothing goes out without your OK."},
+    {"type": "cover", "eyebrow": "Behind the lab", "title": "Behind every project, *a real person.*", "visual": "person-ai"},
+    {"type": "text", "eyebrow": "How we work", "title": "AI drafts. *People decide.*", "visual": "drafts", "text": "Our editorial team works alongside connected AI systems that write, design and double-check everything."},
+    {"type": "text", "eyebrow": "And then", "title": "You have *the last word.*", "visual": "check", "text": "A real person reads your emails and checks everything before it goes live. Nothing goes out without your OK."},
     CTA],
     "Behind the lab: every project has a real person behind it.\n\nOur editorial team works alongside connected AI systems that write, design and double-check everything. That's how the first draft arrives within a few days. But a person reads your emails and checks every detail, and you always have the last word.\n\nayositelab.com (link in bio).",
     "Dietro le quinte: ogni progetto ha una persona vera.\n\nLa nostra redazione lavora insieme a diversi sistemi di AI collegati, che scrivono, impaginano e ricontrollano tutto. Così la prima bozza arriva in pochi giorni. Ma una persona legge le tue mail e controlla ogni dettaglio, e l'ultima parola è sempre tua.\n\nayositelab.com (link in bio).",
