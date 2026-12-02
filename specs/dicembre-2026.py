@@ -240,7 +240,7 @@ post(25, "2026-12-27", "Prima e dopo / curiosità", "curiosita-persona-vera", "b
 
 post(26, "2026-12-28", "Dal portfolio", "portfolio-viviamolarte", "portfolio", [
     {"type": "cover", "image": "lavori-viviamolarte.jpg", "url": "viviamolarte.com", "title": "Opera and music, *on the web.*"},
-    {"type": "text", "eyebrow": "The project", "title": "Concerts, school *and inclusion.*", "text": "ViViAmol'Arte is one of our own projects: a cultural association for opera, concerts, a music school and inclusion."},
+    {"type": "text", "eyebrow": "The project", "title": "Concerts, school *and inclusion.*", "visual": "arts", "text": "ViViAmol'Arte is one of our own projects: a cultural association for opera, concerts, a music school and inclusion."},
     {"type": "list", "title": "Inside *the association.*", "items": ["Presents the association", "Lists concerts and events", "Introduces the music school", "Shares the inclusion projects", "Easy to read on the phone"]},
     {"type": "cta", "title": "Got a project *to share?*"}],
     "A website for a cultural association.\n\nViViAmol'Arte is one of our own projects: opera, concerts, a music school and inclusion. The site presents the association, lists concerts and events, introduces the school and shares its inclusion projects, all easy to read on mobile.\n\nFree quote at ayositelab.com (link in bio).",

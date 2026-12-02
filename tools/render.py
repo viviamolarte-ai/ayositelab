@@ -262,6 +262,11 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .f916 .drf div{width:440px}.f916 .drf .d2{left:260px}
 .chk{display:flex;align-items:center;gap:36px;height:260px}
 .chk svg{height:100%}.chk span{font-weight:700;font-size:200px;letter-spacing:-.04em;color:var(--or)}
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.arts div{aspect-ratio:3/4;border-radius:20px;background:#2a2926;color:#F0EEE9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.arts div.on{background:var(--or);color:var(--ink)}
+.arts svg{width:62%}.arts b{font:500 20px GM,monospace;letter-spacing:.06em}
+.f916 .arts{width:840px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -402,6 +407,14 @@ def extra_vis(name):
         return ('<div class="chk"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#111"/>'
                 '<path d="M55 104 L88 136 L148 70" fill="none" stroke="#FF5B1F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>'
                 '<span>OK</span></div>')
+    if name == "arts":
+        st = 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"'
+        ic = [("OPERA", f'<path {st} d="M20 30 Q50 18 80 30 Q80 62 50 82 Q20 62 20 30 Z"/><path {st} d="M34 44 h10 M56 44 h10 M38 62 Q50 70 62 62"/>'),
+              ("CONCERTS", f'<path {st} d="M40 72 V24 L78 16 V64"/><circle cx="32" cy="72" r="10" {st}/><circle cx="70" cy="64" r="10" {st}/>'),
+              ("SCHOOL", f'<path {st} d="M14 30 Q32 22 50 30 Q68 22 86 30 V78 Q68 70 50 78 Q32 70 14 78 Z M50 30 V78"/>'),
+              ("INCLUSION", f'<circle cx="38" cy="50" r="22" {st}/><circle cx="62" cy="50" r="22" {st}/>')]
+        return '<div class="arts">' + "".join(
+            f'<div class="{"on" if k == 3 else ""}"><svg viewBox="0 0 100 100">{x}</svg><b>{n}</b></div>' for k, (n, x) in enumerate(ic)) + '</div>'
     return ""
 
 
