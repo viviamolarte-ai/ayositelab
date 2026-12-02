@@ -220,6 +220,19 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .pyes u{display:block;height:13px;border-radius:7px;background:var(--ink);opacity:.7;text-decoration:none}.pyes u.sh{width:55%}
 .pyes .ans{align-self:flex-end;background:var(--or);color:var(--ink);font-weight:700;font-size:54px;padding:24px 40px;border-radius:40px 40px 6px 40px}
 .f916 .pyes{width:840px}
+/* grafiche di sfondo sul crema */
+.big.cream{background-image:radial-gradient(rgba(17,17,17,.14) 2.4px,transparent 2.8px);background-size:40px 40px;background-position:20px 20px}
+.bgd{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bgd i,.bgd b{position:absolute;border-radius:50%;display:block}
+.bgd i{background:rgba(255,91,31,.16)}
+.bgd b{border:16px solid rgba(17,17,17,.08)}
+.f45 .bgd0 i{width:760px;height:760px;right:-300px;top:-260px}.f45 .bgd0 b{width:300px;height:300px;left:-120px;bottom:120px}
+.f45 .bgd1 i{width:640px;height:640px;left:-260px;bottom:-240px}.f45 .bgd1 b{width:420px;height:420px;right:-140px;top:140px}
+.f45 .bgd2 i{width:700px;height:700px;right:-280px;bottom:-200px}.f45 .bgd2 b{width:340px;height:340px;left:-150px;top:-90px}
+.f916 .bgd0 i{width:980px;height:980px;right:-380px;top:-300px}.f916 .bgd0 b{width:380px;height:380px;left:-150px;bottom:520px}
+.f916 .bgd1 i{width:860px;height:860px;left:-320px;bottom:120px}.f916 .bgd1 b{width:520px;height:520px;right:-180px;top:200px}
+.f916 .bgd2 i{width:900px;height:900px;right:-340px;bottom:60px}.f916 .bgd2 b{width:420px;height:420px;left:-180px;top:-100px}
+.cta .bgd i{display:none}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -422,6 +435,8 @@ def slide(spec, s, i, n, fmt, base):
         body = extra_vis(s["visual"]) + body
     if spec.get("size") == "big":
         theme += " big"
+        if theme.startswith("cream"):
+            deco += f'<div class="bgd bgd{i % 3}"><i></i><b></b></div>'
     pg = f"{i} / {n}" if n > 1 else ""
     if t == "cover" and n > 1:
         pg = "Swipe →"
