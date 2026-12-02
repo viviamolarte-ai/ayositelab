@@ -12,6 +12,10 @@
    "type": "text",
    "eyebrow": "The story",
    "title": "One book, *many posts.*",
+   "images": [
+    "../media/cb-uscito.jpg",
+    "../media/cb-maestre.jpg"
+   ],
    "text": "From the launch to the reading sheets for teachers, each post tells one part of the story."
   },
   {

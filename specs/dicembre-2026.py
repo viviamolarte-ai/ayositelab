@@ -202,7 +202,7 @@ post(21, "2026-12-23", "Come gira il cerchio", "cerchio-03-approvi", "circle", [
 
 post(22, "2026-12-24", "Dal portfolio: i social", "social-crescendobooks", "social", [
     {"type": "cover", "image": "../media/cb-uscito.jpg", "title": "Christmas, *told on social.*", "sub": "Crescendo Books, one of our own projects."},
-    {"type": "text", "eyebrow": "The story", "title": "One book, *many posts.*", "text": "From the launch to the reading sheets for teachers, each post tells one part of the story."},
+    {"type": "text", "eyebrow": "The story", "title": "One book, *many posts.*", "images": ["../media/cb-uscito.jpg", "../media/cb-maestre.jpg"], "text": "From the launch to the reading sheets for teachers, each post tells one part of the story."},
     {"type": "list", "title": "What the season *looked like.*", "items": ["Regular posts on Facebook", "Seasonal content, like Christmas", "Resources for teachers and families", "A link back to the website", "Christmas posts ready in advance"]},
     {"type": "cta", "title": "Got a story *for the holidays?*"}],
     "A Christmas book, told on social.\n\nCrescendo Books is one of our own projects. For its Christmas story we prepared a series of posts, from the launch to the reading sheets for teachers, each one leading back to the website.\n\nHave something to tell this season? Free quote at ayositelab.com (link in bio).",

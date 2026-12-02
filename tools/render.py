@@ -233,6 +233,10 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .f916 .bgd1 i{width:860px;height:860px;left:-320px;bottom:120px}.f916 .bgd1 b{width:520px;height:520px;right:-180px;top:200px}
 .f916 .bgd2 i{width:900px;height:900px;right:-340px;bottom:60px}.f916 .bgd2 b{width:420px;height:420px;left:-180px;top:-100px}
 .cta .bgd i{display:none}
+.duo{display:flex;gap:30px;justify-content:center;padding:14px 0}
+.duo i{height:400px;aspect-ratio:1/1;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.duo i:first-child{transform:rotate(-2deg)}.duo i:last-child{transform:rotate(2deg)}
+.f916 .duo{width:840px}.f916 .duo i{height:400px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -407,6 +411,9 @@ def slide(spec, s, i, n, fmt, base):
                 return (f'<div class="{cls}"><div class="bar"><b>{lab}</b></div><div class="scr"><u class="h"></u><u></u><u class="sh"></u>'
                         f'<i></i></div></div>')
             vis = '<div class="ol">' + mock("web", "WEBSITE") + mock("ph", "INSTAGRAM") + mock("ph", "FACEBOOK") + '</div>'
+        if not vis and s.get("images"):
+            vis = '<div class="duo">' + "".join(
+                f'<i style="background-image:url(\'{"file://" + os.path.abspath(os.path.join(base, x))}\')"></i>' for x in s["images"]) + '</div>'
         if not vis:
             vis = extra_vis(s.get("visual", ""))
         body = vis + (f'<div class="eye">{e(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + (f'<h2 class="huge">' if spec.get("size") == "big" and len(s["title"].replace("*", "")) <= 14 else '<h2>') + f'{rich(s["title"])}</h2>' + (f'<p>{rich(s["text"])}</p>' if s.get("text") else "")
