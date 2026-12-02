@@ -236,7 +236,7 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .duo{display:flex;gap:30px;justify-content:center;padding:14px 0}
 .duo i{height:400px;aspect-ratio:1/1;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .duo i:first-child{transform:rotate(-2deg)}.duo i:last-child{transform:rotate(2deg)}
-.f916 .duo{width:840px}.f916 .duo i{height:400px}
+.f916 .duo{width:840px}.f916 .duo i{height:380px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
