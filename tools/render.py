@@ -237,6 +237,18 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .duo i{height:400px;aspect-ratio:1/1;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .duo i:first-child{transform:rotate(-2deg)}.duo i:last-child{transform:rotate(2deg)}
 .f916 .duo{width:840px}.f916 .duo i{height:380px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.wk div{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.wk b{font:500 22px GM,monospace;letter-spacing:.06em;text-align:center}
+.wk i{aspect-ratio:4/5;border-radius:14px;border:4px solid rgba(17,17,17,.35)}
+.wk .on i{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 -40px 0 #F0EEE9}
+.f916 .wk{width:840px}
+.xm{position:relative;height:470px;flex:none;display:flex;justify-content:flex-end}
+.xm .xt{height:100%;position:relative;z-index:1}
+.xm .sn{position:absolute;inset:0}
+.xm .sn i{position:absolute;border-radius:50%;background:#FF5B1F;opacity:.35}
+.f916 .xm{height:620px}
+.big.cover .body>.xm{margin-top:0}.big.cover .body>.xm+*{margin-top:auto}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -342,6 +354,26 @@ def extra_vis(name):
     if name == "preview-yes":
         return ('<div class="pyes"><div class="pv"><b>PREVIEW</b><i></i><u></u><u class="sh"></u></div>'
                 '<div class="ans">Yes, go ahead.</div></div>')
+    if name == "week":
+        days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+        on = {1, 3, 5}
+        return '<div class="wk">' + "".join(
+            f'<div class="{"on" if k in on else ""}"><b>{d}</b><i></i></div>' for k, d in enumerate(days)) + '</div>'
+    if name == "xmas":
+        # albero geometrico originale, palline e stella
+        tree = ('<svg viewBox="0 0 400 460" class="xt">'
+                '<polygon points="200,40 330,190 70,190" fill="#111"/>'
+                '<polygon points="200,120 360,300 40,300" fill="#FF5B1F"/>'
+                '<polygon points="200,210 390,420 10,420" fill="#111"/>'
+                '<rect x="178" y="420" width="44" height="40" fill="#FF5B1F"/>'
+                '<polygon points="200,0 211,26 239,27 217,44 225,71 200,55 175,71 183,44 161,27 189,26" fill="#FF5B1F"/>'
+                '<circle cx="150" cy="170" r="12" fill="#F0EEE9"/><circle cx="250" cy="250" r="14" fill="#111"/>'
+                '<circle cx="130" cy="280" r="12" fill="#F0EEE9"/><circle cx="270" cy="370" r="16" fill="#FF5B1F"/>'
+                '<circle cx="120" cy="390" r="14" fill="#FF5B1F"/><circle cx="210" cy="330" r="12" fill="#F0EEE9"/>'
+                '</svg>')
+        snow = "".join(f'<i style="left:{x}%;top:{y}%;width:{r}px;height:{r}px"></i>' for x, y, r in
+                       [(8, 6, 22), (30, 18, 14), (52, 4, 18), (70, 26, 12), (88, 10, 24), (18, 34, 12), (60, 40, 16), (92, 44, 14)])
+        return f'<div class="xm"><div class="sn">{snow}</div>{tree}</div>'
     return ""
 
 

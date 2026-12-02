@@ -18,6 +18,7 @@
     "Posts every week",
     "Website kept up to date",
     "You approve with a message",
+    "Useful tips when you have nothing to send",
     "Cancel anytime"
    ]
   },
@@ -25,6 +26,7 @@
    "type": "text",
    "eyebrow": "How it works",
    "title": "You only *say yes.*",
+   "visual": "week",
    "text": "We prepare posts and website updates, you approve with a message. When there's nothing to send, we keep the page alive with useful, genuine content."
   },
   {

@@ -211,7 +211,7 @@ post(22, "2026-12-24", "Dal portfolio: i social", "social-crescendobooks", "soci
     "Social media for a children's publisher at Christmas")
 
 post(23, "2026-12-25", "Auguri", "auguri-natale", "behind", [
-    {"type": "cover", "eyebrow": "Merry Christmas", "title": "Enjoy your free time, *today more than ever.*", "sub": "Buon Natale da AyoSiteLab."}],
+    {"type": "cover", "eyebrow": "Merry Christmas", "title": "Enjoy your free time, *today more than ever.*", "visual": "xmas", "sub": "Buon Natale da AyoSiteLab."}],
     "Merry Christmas from AyoSiteLab.\n\nToday, enjoy your free time more than ever. See you tomorrow, in the circle.",
     "Buon Natale da AyoSiteLab.\n\nOggi goditi il tuo tempo più che mai. Ci rivediamo domani, nel cerchio.",
     "", "", "Merry Christmas from AyoSiteLab",
@@ -219,8 +219,8 @@ post(23, "2026-12-25", "Auguri", "auguri-natale", "behind", [
 
 post(24, "2026-12-26", "I pacchetti", "pacchetto-sempre-aggiornato", "packages", [
     {"type": "cover", "title": "Posts every week, *without having to think about it.*", "sub": "Always Up to Date.", "prices": ["from €49/month"]},
-    {"type": "package", "name": "Always Up to Date", "price": "from €49/month", "items": ["Posts every week", "Website kept up to date", "You approve with a message", "Cancel anytime"]},
-    {"type": "text", "eyebrow": "How it works", "title": "You only *say yes.*", "text": "We prepare posts and website updates, you approve with a message. When there's nothing to send, we keep the page alive with useful, genuine content."},
+    {"type": "package", "name": "Always Up to Date", "price": "from €49/month", "items": ["Posts every week", "Website kept up to date", "You approve with a message", "Useful tips when you have nothing to send", "Cancel anytime"]},
+    {"type": "text", "eyebrow": "How it works", "title": "You only *say yes.*", "visual": "week", "text": "We prepare posts and website updates, you approve with a message. When there's nothing to send, we keep the page alive with useful, genuine content."},
     CTA],
     "Posts every week, without having to think about it, from €49 a month.\n\nWith Always Up to Date we prepare posts and website updates, and you approve with a message. When you have nothing to send, we keep your page alive with useful tips and genuine content, never fake projects. Cancel anytime.\n\nFree quote at ayositelab.com (link in bio).",
     "Post ogni settimana, senza pensarci, da 49 € al mese.\n\nCon Sempre Aggiornato prepariamo noi i post e gli aggiornamenti del sito, e tu approvi con un messaggio. Quando non hai niente da mandare, teniamo viva la pagina con consigli utili e contenuti veri, mai lavori finti. Disdici quando vuoi.\n\nPreventivo gratuito su ayositelab.com (link in bio).",
