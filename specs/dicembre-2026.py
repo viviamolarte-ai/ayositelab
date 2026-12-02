@@ -261,12 +261,12 @@ post(27, "2026-12-29", "Consiglio pratico", "consiglio-gennaio", "tip", [
 
 post(28, "2026-12-30", "Come gira il cerchio", "cerchio-04-ovunque", "circle", [
     {"type": "cover", "step": 4, "title": "And *it goes out everywhere.*", "sub": "Step 04 of the circle."},
-    {"type": "text", "eyebrow": "Step 04", "title": "Website and socials, *in the same minute.*", "text": "Every post leads back to your website, where customers get in touch."},
+    {"type": "text", "eyebrow": "Step 04", "title": "Website and socials, *at the same time.*", "visual": "one-look", "text": "Every post leads back to your website, where customers get in touch."},
     {"type": "list", "title": "Where *it goes.*", "items": ["Your website gallery", "Instagram", "Facebook", "YouTube Shorts or TikTok", "A link back to your website"]},
     {"type": "steps", "active": 4, "title": "And the circle *starts again.*"},
     CTA],
-    "Step 04 of the circle: it goes out everywhere, together.\n\nWebsite and socials update in the same minute, and every post leads back to your website, where customers get in touch. Then the circle starts again with your next email.\n\nFree quote at ayositelab.com (link in bio).",
-    "Passo 04 del cerchio: esce ovunque, insieme.\n\nSito e social si aggiornano nello stesso minuto, e ogni post riporta al tuo sito, dove i clienti ti contattano. Poi il cerchio riparte con la tua prossima mail.\n\nPreventivo gratuito su ayositelab.com (link in bio).",
+    "Step 04 of the circle: it goes out everywhere, together.\n\nWebsite and socials update at the same time, and every post leads back to your website, where customers get in touch. Then the circle starts again with your next email.\n\nFree quote at ayositelab.com (link in bio).",
+    "Passo 04 del cerchio: esce ovunque, insieme.\n\nSito e social si aggiornano insieme, e ogni post riporta al tuo sito, dove i clienti ti contattano. Poi il cerchio riparte con la tua prossima mail.\n\nPreventivo gratuito su ayositelab.com (link in bio).",
     "Where do most of your customers find you?", "Dove ti trovano di solito i tuoi clienti?",
     "Step 04: website and socials update together")
 
