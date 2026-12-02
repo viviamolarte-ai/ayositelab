@@ -271,7 +271,7 @@ post(28, "2026-12-30", "Come gira il cerchio", "cerchio-04-ovunque", "circle", [
     "Step 04: website and socials update together")
 
 post(29, "2026-12-31", "Auguri", "auguri-anno-nuovo", "behind", [
-    {"type": "cover", "eyebrow": "Happy New Year", "title": "See you in 2027, *in the circle.*", "sub": "Buon anno da AyoSiteLab."},
+    {"type": "cover", "eyebrow": "Happy New Year", "title": "See you in 2027, *in the circle.*", "visual": "fireworks", "sub": "Buon anno da AyoSiteLab."},
     {"type": "cta", "title": "Start the year *with a website that stays up to date.*"}],
     "Happy New Year from AyoSiteLab.\n\nThank you for following us in our first month. In 2027 we'll keep the circle turning: if you want to start the year with a website and socials that stay up to date, write to us.\n\nFree quote at ayositelab.com (link in bio).",
     "Buon anno da AyoSiteLab.\n\nGrazie di averci seguito nel nostro primo mese. Nel 2027 il cerchio continua a girare: se vuoi cominciare l'anno con un sito e dei social sempre aggiornati, scrivici.\n\nPreventivo gratuito su ayositelab.com (link in bio).",

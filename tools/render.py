@@ -274,6 +274,7 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .sty .bars i{flex:1;border-radius:8px 8px 0 0}
 .sty .on{background:var(--or)}.sty .off{background:var(--ink)}
 .f916 .sty{width:840px}
+.fwk .fw{width:100%;height:100%}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -428,6 +429,23 @@ def extra_vis(name):
         row = lambda v, c: "".join(f'<i class="{c}" style="height:{max(x, 0.15) * 16}%"></i>' for x in v)
         return (f'<div class="sty"><div><b>STEADY</b><div class="bars">{row(a, "on")}</div></div>'
                 f'<div><b>SUDDEN</b><div class="bars">{row(b, "off")}</div></div></div>')
+    if name == "fireworks":
+        import math
+        def burst(cx, cy, r, n, col, w):
+            out = ""
+            for k in range(n):
+                a = 2 * math.pi * k / n
+                x1, y1 = cx + math.cos(a) * r * .35, cy + math.sin(a) * r * .35
+                x2, y2 = cx + math.cos(a) * r, cy + math.sin(a) * r
+                out += f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+                out += f'<circle cx="{x2:.0f}" cy="{y2:.0f}" r="{w * .9:.0f}" fill="{col}"/>'
+            return out
+        svg = ('<svg viewBox="0 0 900 460" class="fw">' + burst(640, 200, 190, 16, "#FF5B1F", 12)
+               + burst(300, 150, 120, 12, "#111", 9) + burst(820, 390, 70, 10, "#111", 7) + burst(120, 360, 60, 10, "#FF5B1F", 7)
+               + "".join(f'<rect x="{x}" y="{y}" width="14" height="26" rx="4" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, c, r in
+                         [(460, 40, "#FF5B1F", 20), (80, 60, "#111", -30), (500, 400, "#111", 40), (230, 330, "#FF5B1F", -15), (880, 60, "#111", 10)])
+               + '</svg>')
+        return f'<div class="xm fwk">{svg}</div>'
     return ""
 
 
