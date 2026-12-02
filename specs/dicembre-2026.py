@@ -250,7 +250,7 @@ post(26, "2026-12-28", "Dal portfolio", "portfolio-viviamolarte", "portfolio", [
 
 post(27, "2026-12-29", "Consiglio pratico", "consiglio-gennaio", "tip", [
     {"type": "cover", "num": "04", "title": "Plan January *before it starts.*"},
-    {"type": "text", "eyebrow": "Why it matters", "title": "Steady *beats sudden.*", "text": "One post a week for months does more than ten posts in a week and then silence."},
+    {"type": "text", "eyebrow": "Why it matters", "title": "Steady *beats sudden.*", "visual": "steady", "text": "One post a week for months does more than ten posts in a week and then silence."},
     {"type": "list", "title": "Five ideas *for January.*", "items": ["Your opening hours after the holidays", "A project you finished this year", "A tip for your customers", "Your plans for the new year", "A thank you to your customers"]},
     {"type": "cta", "title": "We keep the rhythm *for you.*", "text": "Website and socials, updated together.\nFree, no-obligation quote."}],
     "Tip: plan January before it starts.\n\nOn social media, consistency pays off. One post a week for months does more than ten posts in a week and then silence. Start with five easy ideas: your opening hours after the holidays, a project from this year, a tip, your plans and a thank you.\n\nFree quote at ayositelab.com (link in bio).",

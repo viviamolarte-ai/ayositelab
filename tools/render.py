@@ -267,6 +267,13 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .arts div.on{background:var(--or);color:var(--ink)}
 .arts svg{width:62%}.arts b{font:500 20px GM,monospace;letter-spacing:.06em}
 .f916 .arts{width:840px}
+.sty{display:grid;gap:26px}
+.sty>div{display:grid;grid-template-columns:150px 1fr;align-items:end;gap:20px}
+.sty b{font:500 24px GM,monospace;letter-spacing:.08em;padding-bottom:6px}
+.sty .bars{height:170px;display:flex;align-items:flex-end;gap:10px;border-bottom:5px solid var(--ink)}
+.sty .bars i{flex:1;border-radius:8px 8px 0 0}
+.sty .on{background:var(--or)}.sty .off{background:var(--ink)}
+.f916 .sty{width:840px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
@@ -415,6 +422,12 @@ def extra_vis(name):
               ("INCLUSION", f'<circle cx="38" cy="50" r="22" {st}/><circle cx="62" cy="50" r="22" {st}/>')]
         return '<div class="arts">' + "".join(
             f'<div class="{"on" if k == 3 else ""}"><svg viewBox="0 0 100 100">{x}</svg><b>{n}</b></div>' for k, (n, x) in enumerate(ic)) + '</div>'
+    if name == "steady":
+        a = [2.4] * 12
+        b = [0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+        row = lambda v, c: "".join(f'<i class="{c}" style="height:{max(x, 0.15) * 16}%"></i>' for x in v)
+        return (f'<div class="sty"><div><b>STEADY</b><div class="bars">{row(a, "on")}</div></div>'
+                f'<div><b>SUDDEN</b><div class="bars">{row(b, "off")}</div></div></div>')
     return ""
 
 
