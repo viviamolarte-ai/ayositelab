@@ -14,7 +14,6 @@ plan.json (all text shown to the client is in English):
   "handle": "sparklemobiledetailing",              # optional
   "sector": "detailing",                           # same sectors as tools/preview (colour)
   "accent": "#1E6BFF",                             # optional
-  "email": "client@example.com",                   # required (pre-fills the form)
   "out_dir": "preview/<same folder as the preview>/plan",
   "preview_url": "https://ayositelab.com/preview/<folder>/",   # optional link back
   "example": false,                                # true = shows an "example plan" banner
@@ -23,9 +22,9 @@ plan.json (all text shown to the client is in English):
       "id": "2026-12-16-a",                        # unique, used in the approval email
       "date": "2026-12-16", "time": "6:00 PM",     # time optional (client's local time)
       "platforms": ["instagram", "facebook", "tiktok"],
-      "status": "to_approve",                      # to_approve | changes | scheduled | published
+      "status": "to_approve",                      # to_approve | changes | scheduled | published | cancelled (hidden)
       "layout": "before_after",                    # before_after (2 photos) | single
-      "photos": ["/path/before.jpg", "/path/after.jpg"],
+      "photos": ["/path/before.jpg", "/path/after.jpg"],  # or "img/p3.jpg" = image already in out_dir/img
       "caption": "...", "hashtags": ["#a", "#b"],
       "links": {"instagram": "https://..."},       # published posts only, real links only
       "note": "Changed the first line as you asked" # optional, shown on the card
@@ -61,7 +60,7 @@ def nice_date(d):
 
 def main(path):
     P = json.load(open(path))
-    biz, email, out = P["business"], P["email"], P["out_dir"]
+    biz, out = P["business"], P["out_dir"]
     handle = P.get("handle") or re.sub(r"[^a-z0-9]", "", biz.lower())[:28]
     c1, c2 = SECTOR_COLOURS.get(P.get("sector", "other"), SECTOR_COLOURS["other"])
     c1 = P.get("accent") or c1
@@ -69,10 +68,18 @@ def main(path):
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     cache, posts = {}, []
     for p in P["posts"]:
+        if p.get("status") == "cancelled":
+            continue
         files = []
         for src in p["photos"]:
+            if src.startswith("img/") and os.path.exists(os.path.join(out, src)):
+                files.append(src)  # already published with the page: reuse it
+                continue
             if src not in cache:
-                cache[src] = img(src, os.path.join(out, "img", f"p{len(cache)+1}.jpg"))
+                n = len(os.listdir(os.path.join(out, "img"))) + 1
+                while os.path.exists(os.path.join(out, "img", f"p{n}.jpg")):
+                    n += 1
+                cache[src] = img(src, os.path.join(out, "img", f"p{n}.jpg"))
             files.append(cache[src])
         q = dict(p, files=files, d=dt.date.fromisoformat(p["date"]))
         posts.append(q)
@@ -200,7 +207,7 @@ dialog .send{{background:var(--c1);color:#fff}}dialog .cancel{{background:#fff;c
 <input type="hidden" name="from_name" value="AyoSiteLab content plan">
 <input type="hidden" name="business" value="{esc(biz)}">
 <input type="hidden" name="plan" value="https://ayositelab.com/{esc(out.strip('/'))}/">
-<input type="hidden" name="post_id" id="pid"><input type="hidden" name="decision" id="pdec"><input type="hidden" name="email" value="{esc(email)}">
+<input type="hidden" name="post_id" id="pid"><input type="hidden" name="decision" id="pdec">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <h3 id="ptitle" style="margin:0"></h3>
 <label id="pmsgl">What should we change?<textarea name="message" id="pmsg"></textarea></label>
