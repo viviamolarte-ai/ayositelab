@@ -62,6 +62,7 @@ ICON = {
 PLAT_ICON = {
  "ig": '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
  "fb": '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>',
+ "tt": '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1A5.9 5.9 0 1 1 10.6 9v3.2a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>',
  "web": '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
 }
 
@@ -119,7 +120,7 @@ def main(path):
 <p class="when">JUST NOW</p></article>'''
 
     def chip(platform, what, part):
-        logo = {"Instagram": "ig", "Facebook": "fb", "Website": "web"}[platform]
+        logo = {"Instagram": "ig", "Facebook": "fb", "TikTok": "tt", "Website": "web"}[platform]
         return (f'<div class="plat"><span class="pchip {logo}">{PLAT_ICON[logo]}{platform}</span>'
                 f'<span class="pwhat">{what}</span>'
                 f'<a class="pnote" href="#feedback" data-part="{esc(part)}">💬 Comment on this</a></div>')
@@ -131,6 +132,17 @@ def main(path):
 {image_html}
 <div class="fbstats"><span>👍❤️ Your future customers</span><span>Comments · Shares</span></div>
 <div class="fbacts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div></article>'''
+
+    def ttpost(i):
+        h = " ".join(esc(t) for t in tags[i][:5])
+        side = "".join(f'<span class="tti">{ic}<small>{lab}</small></span>' for ic, lab in
+                       ((ICON["heart"], "Like"), (ICON["comment"], "Chat"), (ICON["save"], "Save"), (ICON["send"], "Share")))
+        return f'''<div class="tk"><div class="ttslide"><img src="{before}" alt="Before"><img class="ttafter" src="{after}" alt="After">
+<span class="tag ttb">BEFORE</span><span class="tag on tta">AFTER</span></div>
+<div class="tttop"><span>Following</span><b>For You</b></div>
+<div class="ttside"><span class="av sm">{initials}</span>{side}</div>
+<div class="ttcap"><b>@{esc(handle)}</b><p>{esc(caps[i])} <span>{h}</span></p><small>♫ original sound · {esc(handle)}</small></div>
+<div class="ttdots"><i class="d1"></i><i class="d2"></i></div></div>'''
 
     place = city or label
     svc_html = "".join(f"<li>{esc(s)}</li>" for s in services)
@@ -189,7 +201,7 @@ def main(path):
 .end{{margin:72px auto 0;padding:56px 20px;text-align:center;background:#15161a;color:#fff}}.end h2{{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.03em}}
 .plat{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 auto 12px;justify-content:center;width:fit-content;max-width:100%;background:#fff;padding:6px 8px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.12)}}
 .pchip{{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;color:#fff}}
-.pchip.ig{{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}}.pchip.fb{{background:#1877f2}}.pchip.web{{background:#15161a}}
+.pchip.ig{{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}}.pchip.fb{{background:#1877f2}}.pchip.tt{{background:#000;box-shadow:inset 2px 0 0 #25f4ee,inset -2px 0 0 #fe2c55}}.pchip.web{{background:#15161a}}
 .pwhat{{font-weight:600;font-size:14px;color:#15161a}}
 .pnote{{font-size:13px;font-weight:600;color:var(--c1);text-decoration:none;background:#fff;border:1.5px solid var(--c1);padding:4px 10px;border-radius:99px}}
 .hero .plat{{margin-top:6px}}
@@ -200,6 +212,21 @@ def main(path):
 .fbstats{{display:flex;justify-content:space-between;padding:10px 12px;font-size:12px;color:#65676b;border-bottom:1px solid #e4e6eb}}
 .fbacts{{display:flex;justify-content:space-around;padding:8px 6px 14px;font-size:13px;font-weight:600;color:#65676b}}
 .fbtop{{background:#1877f2;color:#fff;font-weight:700;font-size:20px;padding:6px 14px 10px;letter-spacing:-.02em}}
+.tk{{position:relative;height:640px;background:#000;color:#fff;overflow:hidden}}
+.ttslide img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.ttslide::after{{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 22%,transparent 55%,rgba(0,0,0,.8))}}
+.ttafter,.tta{{animation:ttfade 6s infinite}}.ttb{{animation:ttfade 6s infinite reverse}}
+.ttb,.tta{{top:62px;bottom:auto!important;left:12px!important;z-index:2}}
+@keyframes ttfade{{0%,42%{{opacity:0}}50%,92%{{opacity:1}}100%{{opacity:0}}}}
+.tttop{{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:center;gap:18px;font-size:15px;z-index:2;color:rgba(255,255,255,.75)}}.tttop b{{color:#fff;border-bottom:2px solid #fff;padding-bottom:3px}}
+.ttside{{position:absolute;right:10px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:2}}
+.ttside .av{{width:44px;height:44px;font-size:15px}}.tti{{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600}}.tti svg{{width:30px;height:30px}}
+.ttcap{{position:absolute;left:12px;right:66px;bottom:26px;z-index:2;font-size:13px;line-height:1.4}}.ttcap p{{margin:4px 0 6px}}.ttcap span{{font-weight:700}}.ttcap small{{font-size:12px;opacity:.9}}
+.ttdots{{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2}}.ttdots i{{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.45}}
+.ttdots .d1{{animation:ttdot 6s infinite reverse}}.ttdots .d2{{animation:ttdot 6s infinite}}
+@keyframes ttdot{{0%,42%{{opacity:.4}}50%,92%{{opacity:1}}100%{{opacity:.4}}}}
+.stage>div{{flex:0 1 380px;min-width:0}}.stage>div>.phone{{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){{.ttafter,.tta,.ttb,.ttdots i{{animation:none}}.ttafter,.tta{{opacity:1}}.ttb{{opacity:0}}}}
 .fbk{{background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 44px rgba(0,0,0,.1);max-width:720px;margin:0 auto}}
 .fbk form{{display:flex;flex-direction:column;gap:14px}}
 .fbk label{{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}}
@@ -214,7 +241,7 @@ def main(path):
 <section class="hero"><small>{"AN EXAMPLE PREVIEW" if S.get("example") else "A PREVIEW FOR " + esc(biz).upper()}</small>
 <h1>{"This is what your free preview looks like" if S.get("example") else "This is how " + esc(biz) + " could look online"}</h1>
 <p>{"A sample business with sample photos. Send us one photo before and one after a job, and we'll build this with your own work." if S.get("example") else "Your own photos, turned into posts and a website. Nothing here is live: it's just an idea for you to look at."}</p>
-<div class="legend"><span class="pchip ig">{PLAT_ICON["ig"]}Instagram</span><span class="pchip fb">{PLAT_ICON["fb"]}Facebook</span><span class="pchip web">{PLAT_ICON["web"]}Website</span></div></section>
+<div class="legend"><span class="pchip ig">{PLAT_ICON["ig"]}Instagram</span><span class="pchip fb">{PLAT_ICON["fb"]}Facebook</span><span class="pchip tt">{PLAT_ICON["tt"]}TikTok</span><span class="pchip web">{PLAT_ICON["web"]}Website</span></div></section>
 
 <div class="stage">
 <div>{chip("Instagram", "Your profile page", "Instagram profile")}<div class="phone"><div class="screen"><div class="notch"><i></i></div>
@@ -232,11 +259,15 @@ def main(path):
 </div></div><p class="lab">How your post shows up in your customers' Instagram feed</p></div>
 </div>
 
-<section class="sec"><h2>The same work on Facebook</h2><p>Every week we turn your job photos into posts for Instagram and Facebook. You approve them with a message.</p>
-{chip("Facebook", "A post on your Facebook Page", "Facebook post")}
-<div class="stage" style="margin:0"><div class="phone"><div class="screen"><div class="notch"><i></i></div><div class="fbtop">facebook</div>
+<section class="sec"><h2>The same work on Facebook and TikTok</h2><p>Your job photos can go out on Facebook and TikTok too. You approve every post with a message.</p>
+<div class="stage" style="margin:0">
+<div>{chip("Facebook", "A post on your Facebook Page", "Facebook post")}<div class="phone"><div class="screen"><div class="notch"><i></i></div><div class="fbtop">facebook</div>
 {fbpost(1, f'<div class="tile" style="aspect-ratio:4/5"><img src="{after}" alt="After"></div>')}
-</div></div></div></section>
+</div></div><p class="lab">How it shows up on Facebook</p></div>
+<div>{chip("TikTok", "A photo post in the For You feed", "TikTok post")}<div class="phone"><div class="screen" style="background:#000">
+{ttpost(0)}
+</div></div><p class="lab">Before and after as a TikTok photo slideshow</p></div>
+</div></section>
 
 <section class="sec"><h2>And your website</h2><p>A simple, fast page that works great on phones, with your best work up front.</p>
 {chip("Website", "Your homepage", "Website")}
@@ -261,7 +292,7 @@ def main(path):
 <input type="hidden" name="business" value="{esc(biz)}">
 <input type="hidden" name="preview" value="https://ayositelab.com/{esc(out.strip('/'))}/">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<label>Which part is this about?<select name="part" id="fb-part"><option>Everything</option><option>Instagram profile</option><option>Instagram post</option><option>Facebook post</option><option>Website</option></select></label>
+<label>Which part is this about?<select name="part" id="fb-part"><option>Everything</option><option>Instagram profile</option><option>Instagram post</option><option>Facebook post</option><option>TikTok post</option><option>Website</option></select></label>
 <label>Your notes<textarea name="message" required placeholder="e.g. I'd like darker colors, and please mention we do boats too."></textarea></label>
 <label>Your name<input name="name" type="text" autocomplete="name"></label>
 <label>Your email<input name="email" type="email" required autocomplete="email" value="{esc(email)}"></label>
