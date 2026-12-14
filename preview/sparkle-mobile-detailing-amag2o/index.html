@@ -50,14 +50,37 @@
 @media (max-width:700px){.site-body{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.steps div{background:#fff;border-radius:18px;padding:20px;border-top:5px solid var(--c1)}.steps b{display:block;font-size:18px;margin-bottom:6px}
 .end{margin:72px auto 0;padding:56px 20px;text-align:center;background:#15161a;color:#fff}.end h2{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.03em}
+.plat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 auto 12px;justify-content:center;width:fit-content;max-width:100%;background:#fff;padding:6px 8px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;color:#fff}
+.pchip.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}.pchip.fb{background:#1877f2}.pchip.web{background:#15161a}
+.pwhat{font-weight:600;font-size:14px;color:#15161a}
+.pnote{font-size:13px;font-weight:600;color:var(--c1);text-decoration:none;background:#fff;border:1.5px solid var(--c1);padding:4px 10px;border-radius:99px}
+.hero .plat{margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 0;max-width:700px}
+.legend .pchip{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.fb header{display:flex;align-items:center;gap:10px;padding:12px}.fb header small{display:block;color:#65676b;font-size:12px}.fb .dots{margin-left:auto;color:#555}
+.fbcap{margin:0 12px 10px;font-size:14px;line-height:1.4}
+.fbstats{display:flex;justify-content:space-between;padding:10px 12px;font-size:12px;color:#65676b;border-bottom:1px solid #e4e6eb}
+.fbacts{display:flex;justify-content:space-around;padding:8px 6px 14px;font-size:13px;font-weight:600;color:#65676b}
+.fbtop{background:#1877f2;color:#fff;font-weight:700;font-size:20px;padding:6px 14px 10px;letter-spacing:-.02em}
+.fbk{background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 44px rgba(0,0,0,.1);max-width:720px;margin:0 auto}
+.fbk form{display:flex;flex-direction:column;gap:14px}
+.fbk label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.fbk input,.fbk select,.fbk textarea{font:inherit;font-weight:400;padding:13px 15px;border:1.5px solid #15161a;border-radius:12px;background:#fff}
+.fbk textarea{min-height:140px;resize:vertical}
+.fbk .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#444;flex-direction:row}.fbk .ok input{margin-top:3px;width:18px;height:18px;padding:0}
+.fbk button{background:var(--c1);color:#fff;border:0;font:inherit;font-weight:700;padding:15px;border-radius:99px;cursor:pointer;font-size:16px}
+.fbk .thanks{text-align:center;padding:30px 6px}.fbk .thanks b{display:block;font-size:24px;margin-bottom:6px}
+.err{color:#8a1f00;font-size:14px}
 .end a{color:#fff}.fine{font-size:12px;opacity:.6;margin-top:28px}
 </style></head><body>
 <section class="hero"><small>A PREVIEW FOR SPARKLE MOBILE DETAILING</small>
 <h1>This is how Sparkle Mobile Detailing could look online</h1>
-<p>Your own photos, turned into posts and a website. Nothing here is live: it's just an idea for you to look at.</p></section>
+<p>Your own photos, turned into posts and a website. Nothing here is live: it's just an idea for you to look at.</p>
+<div class="legend"><span class="pchip ig"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</span><span class="pchip fb"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</span><span class="pchip web"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Website</span></div></section>
 
 <div class="stage">
-<div><div class="phone"><div class="screen"><div class="notch"><i></i></div>
+<div><div class="plat"><span class="pchip ig"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</span><span class="pwhat">Your profile page</span><a class="pnote" href="#feedback" data-part="Instagram profile">💬 Comment on this</a></div><div class="phone"><div class="screen"><div class="notch"><i></i></div>
 <div class="bar"><span>sparklemobiledetailing</span><span>☰</span></div>
 <div class="prof"><span class="av">SM</span><div class="stats"><div><b>9</b>posts</div><div><b>—</b>followers</div><div><b>—</b>following</div></div></div>
 <div class="bio"><b>Sparkle Mobile Detailing</b><br><span class="cat">Car detailing</span><br>Your car, showroom clean.<br>📍 Austin, TX<br>📩 viviamolarte@gmail.com</div>
@@ -65,9 +88,9 @@
 <div class="hl"><div><i></i>Before/After</div><div><i></i>Services</div><div><i></i>Book</div></div>
 <div class="tabs"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 3h5v5H3zm6.5 0h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zm6.5 0h5v5h-5zm6.5 0h5v5h-5zM3 16h5v5H3zm6.5 0h5v5h-5zm6.5 0h5v5h-5z"/></svg></div>
 <div class="grid"><div class="ba tile"><div class="half"><img src="before.jpg" alt="Before" loading="lazy"><span class="tag">BEFORE</span></div><div class="half"><img src="after.jpg" alt="After" loading="lazy"><span class="tag on">AFTER</span></div></div><div class="tile txt t1"><b>Before</b><span>→</span><b>After</b></div><div class="tile"><img src="after.jpg" alt="" loading="lazy"></div><div class="tile txt t2">Car detailing</div><div class="tile"><img src="before.jpg" alt="" loading="lazy"></div><div class="tile txt t3">Your car, showroom clean.</div><div class="tile txt t1">Book your spot</div><div class="tile txt t2">Send a photo,<br>we post it</div><div class="tile"><img src="after.jpg" alt="" loading="lazy" style="filter:saturate(1.2)"></div></div>
-</div></div><p class="lab">Your profile</p></div>
+</div></div><p class="lab">What people see when they open your Instagram</p></div>
 
-<div><div class="phone"><div class="screen"><div class="notch"><i></i></div>
+<div><div class="plat"><span class="pchip ig"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</span><span class="pwhat">A post in the feed</span><a class="pnote" href="#feedback" data-part="Instagram post">💬 Comment on this</a></div><div class="phone"><div class="screen"><div class="notch"><i></i></div>
 <article class="post">
 <header><span class="av sm">SM</span><span><b>sparklemobiledetailing</b><small>Austin, TX</small></span><span class="dots">•••</span></header>
 <div class="ba big"><div class="half"><img src="before.jpg" alt="Before" loading="lazy"><span class="tag">BEFORE</span></div><div class="half"><img src="after.jpg" alt="After" loading="lazy"><span class="tag on">AFTER</span></div></div>
@@ -75,21 +98,22 @@
 <p class="likes">Liked by your future customers</p>
 <p class="cap"><b>sparklemobiledetailing</b> One from last week 😮 Mud on every panel before, back to its silver shine after. Which side is your car on right now? ✨ <span class="ht">#beforeandafter #mobiledetailing #austintx #cardetailing #cleancar</span></p>
 <p class="when">JUST NOW</p></article>
-</div></div><p class="lab">A post in your customers' feed</p></div>
+</div></div><p class="lab">How your post shows up in your customers' Instagram feed</p></div>
 </div>
 
-<section class="sec"><h2>One more post, ready to go</h2><p>Every week we turn your job photos into posts like these. You approve them with a message.</p>
-<div class="stage" style="margin:0"><div class="phone"><div class="screen"><div class="notch"><i></i></div>
-<article class="post">
-<header><span class="av sm">SM</span><span><b>sparklemobiledetailing</b><small>Austin, TX</small></span><span class="dots">•••</span></header>
+<section class="sec"><h2>The same work on Facebook</h2><p>Every week we turn your job photos into posts for Instagram and Facebook. You approve them with a message.</p>
+<div class="plat"><span class="pchip fb"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</span><span class="pwhat">A post on your Facebook Page</span><a class="pnote" href="#feedback" data-part="Facebook post">💬 Comment on this</a></div>
+<div class="stage" style="margin:0"><div class="phone"><div class="screen"><div class="notch"><i></i></div><div class="fbtop">facebook</div>
+<article class="fb">
+<header><span class="av sm">SM</span><span><b>Sparkle Mobile Detailing</b><small>Just now · 🌎</small></span><span class="dots">•••</span></header>
+<p class="fbcap">Wheels you couldn&#x27;t even see under the dirt. Now they shine again 🚗💧 Book your mobile detail and we come to you.</p>
 <div class="tile" style="aspect-ratio:4/5"><img src="after.jpg" alt="After"></div>
-<div class="acts"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
-<p class="likes">Liked by your future customers</p>
-<p class="cap"><b>sparklemobiledetailing</b> Wheels you couldn&#x27;t even see under the dirt. Now they shine again 🚗💧 Book your mobile detail and we come to you. <span class="ht">#detailinglife #atxcars #carwash #sparklemobiledetailing</span></p>
-<p class="when">JUST NOW</p></article>
+<div class="fbstats"><span>👍❤️ Your future customers</span><span>Comments · Shares</span></div>
+<div class="fbacts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div></article>
 </div></div></div></section>
 
 <section class="sec"><h2>And your website</h2><p>A simple, fast page that works great on phones, with your best work up front.</p>
+<div class="plat"><span class="pchip web"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Website</span><span class="pwhat">Your homepage</span><a class="pnote" href="#feedback" data-part="Website">💬 Comment on this</a></div>
 <div class="browser"><div class="chrome"><i></i><i></i><i></i><span class="url">sparklemobiledetailing.com &nbsp;<span style="color:#aaa">(example address)</span></span></div>
 <div class="site-hero"><img src="after.jpg" alt=""><div><h3>Sparkle Mobile Detailing</h3><span>Your car, showroom clean. · Austin, TX</span><br><a class="cta" href="mailto:viviamolarte@gmail.com">Get in touch</a></div></div>
 <div class="site-body"><div><h4 style="margin:0 0 10px;font-size:20px">Before &amp; after</h4><p>Real jobs, real results. Swipe through before and after photos of the latest work.</p></div><div class="ba "><div class="half"><img src="before.jpg" alt="Before" loading="lazy"><span class="tag">BEFORE</span></div><div class="half"><img src="after.jpg" alt="After" loading="lazy"><span class="tag on">AFTER</span></div></div></div>
@@ -102,6 +126,30 @@
 <div><b>4. You approve, we publish</b>Twice a week, so your page never goes quiet.</div>
 </div></section>
 
-<section class="end"><h2>Like what you see?</h2><p>Just reply to Carlo's email, and we'll take it from there.</p>
+<section class="sec" id="feedback"><h2>Tell us what you think</h2><p>Anything you'd change? Colors, words, photos, the name on the page? Write it here and Carlo gets it by email.</p>
+<div class="fbk"><div class="thanks" id="fb-thanks" hidden><b>Thanks, got it!</b>Carlo will read your notes and get back to you by email.</div>
+<form id="fb-form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="d4461870-b3b4-4a02-b193-be1b1e977aff">
+<input type="hidden" name="subject" value="Preview feedback: Sparkle Mobile Detailing">
+<input type="hidden" name="from_name" value="AyoSiteLab preview">
+<input type="hidden" name="business" value="Sparkle Mobile Detailing">
+<input type="hidden" name="preview" value="https://ayositelab.com/preview/sparkle-mobile-detailing-amag2o/">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<label>Which part is this about?<select name="part" id="fb-part"><option>Everything</option><option>Instagram profile</option><option>Instagram post</option><option>Facebook post</option><option>Website</option></select></label>
+<label>Your notes<textarea name="message" required placeholder="e.g. I'd like darker colors, and please mention we do boats too."></textarea></label>
+<label>Your name<input name="name" type="text" autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email" value="viviamolarte@gmail.com"></label>
+<label class="ok"><input required type="checkbox"><span>I've read the <a href="/privacy.html">privacy policy</a> and agree to be contacted about this preview.</span></label>
+<button type="submit">Send my notes</button>
+<span class="err" id="fb-err" hidden>Something went wrong. Please reply to Carlo's email or write to info@ayositelab.com.</span>
+</form></div></section>
+
+<section class="end"><h2>Like what you see?</h2><p>Leave your notes above or just reply to Carlo's email, and we'll take it from there.</p>
 <p class="fine">Preview prepared by AyoSiteLab (<a href="https://ayositelab.com">ayositelab.com</a>) – not a live website. Sample likes and followers are placeholders.</p></section>
+<script>
+document.querySelectorAll('.pnote').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('fb-part');if(s)s.value=a.dataset.part;});});
+var f=document.getElementById('fb-form');
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json();}).then(function(j){if(!j.success)throw j;f.hidden=true;f.style.display='none';document.getElementById('fb-thanks').hidden=false;}).catch(function(){document.getElementById('fb-err').hidden=false;b.disabled=false;b.textContent='Send my notes';});});
+</script>
 </body></html>
