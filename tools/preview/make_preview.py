@@ -18,7 +18,8 @@ spec.json (all text in English):
   "captions": ["caption post 1", "caption post 2"],
   "hashtags": [["#a", "#b"], ["#c"]],           # max 5 each
   "accent": "#1E6BFF",                          # optional, otherwise the sector colour
-  "out_dir": "preview/sparkle-mobile-detailing-xz1q0a"
+  "out_dir": "preview/sparkle-mobile-detailing-xz1q0a",
+  "example": false                              # true only for the public sample page preview/example/
 }
 Writes out_dir/index.html plus compressed images. Facts must never be invented:
 leave city/services out when they are not known.
@@ -166,9 +167,9 @@ def main(path):
 .end{{margin:72px auto 0;padding:56px 20px;text-align:center;background:#15161a;color:#fff}}.end h2{{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.03em}}
 .end a{{color:#fff}}.fine{{font-size:12px;opacity:.6;margin-top:28px}}
 </style></head><body>
-<section class="hero"><small>A PREVIEW FOR {esc(biz).upper()}</small>
-<h1>This is how {esc(biz)} could look online</h1>
-<p>Your own photos, turned into posts and a website. Nothing here is live: it's just an idea for you to look at.</p></section>
+<section class="hero"><small>{"AN EXAMPLE PREVIEW" if S.get("example") else "A PREVIEW FOR " + esc(biz).upper()}</small>
+<h1>{"This is what your free preview looks like" if S.get("example") else "This is how " + esc(biz) + " could look online"}</h1>
+<p>{"A sample business with sample photos. Send us one photo before and one after a job, and we'll build this with your own work." if S.get("example") else "Your own photos, turned into posts and a website. Nothing here is live: it's just an idea for you to look at."}</p></section>
 
 <div class="stage">
 <div><div class="phone"><div class="screen"><div class="notch"><i></i></div>
@@ -204,8 +205,8 @@ def main(path):
 <div><b>4. You approve, we publish</b>Twice a week, so your page never goes quiet.</div>
 </div></section>
 
-<section class="end"><h2>Like what you see?</h2><p>Just reply to Carlo's email, and we'll take it from there.</p>
-<p class="fine">Preview prepared by AyoSiteLab (<a href="https://ayositelab.com">ayositelab.com</a>) – not a live website. Sample likes and followers are placeholders.</p></section>
+<section class="end"><h2>{"Want yours?" if S.get("example") else "Like what you see?"}</h2><p>{"Reply to our email with a before and after photo. Your preview arrives within one business day." if S.get("example") else "Just reply to Carlo's email, and we'll take it from there."}</p>
+<p class="fine">Preview prepared by AyoSiteLab (<a href="https://ayositelab.com">ayositelab.com</a>) – not a live website. Sample likes and followers are placeholders.{" Sample photos are illustrations, not a real customer's work." if S.get("example") else ""}</p></section>
 </body></html>'''
     open(os.path.join(out, "index.html"), "w").write(page)
     print(os.path.join(out, "index.html"))
