@@ -11,3 +11,6 @@ Il registro ufficiale dei post è la scheda "Piano" del foglio Google AyoSiteLab
 - In Metricool il compito crea solo BOZZE dei post approvati dal cliente, nel brand del cliente: le conferma Carlo.
 - Ogni volta che lo stato di un post cambia (approvato, programmato, pubblicato), si aggiorna plan.json e si rigenera la pagina. Non inventare mai date di pubblicazione o link: "published" solo quando il post è davvero uscito.
 - `example: true` mostra una striscia gialla "Example plan" (solo per le demo).
+
+## Post di consigli (settimane senza foto)
+Il sito promette: "No photos this week? We post useful tips for your customers instead." Per questi post `python3 tools/plan/make_tip.py tip.json` crea un'immagine 1080x1350 con i colori del settore, l'etichetta "TIP OF THE WEEK", titolo, due righe di consiglio e nome dell'attività (font Geist in tools/plan/fonts, licenza SIL OFL). Il consiglio dev'essere generale e vero per i clienti dell'attività, mai un'affermazione sull'attività (prezzi, anni, premi, garanzie). Nel piano è un post `single` come gli altri e il cliente lo approva allo stesso modo.
