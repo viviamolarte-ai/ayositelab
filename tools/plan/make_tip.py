@@ -11,6 +11,7 @@ tip.json:
   "accent": "#1E6BFF",                      # optional
   "title": "Wash in the shade",             # short, max ~40 characters
   "body": "Sun dries soap on the paint before you rinse, and that leaves spots.",  # max ~140 characters
+  "label": "TIP OF THE WEEK",               # optional: "MEET US" for the first post (presentation)
   "out": "/path/tip.jpg"                    # 1080x1350 JPEG (Instagram portrait)
 }
 The tip must be general, true advice for the client's customers: never a claim
@@ -59,9 +60,10 @@ def main(path):
     pad = 96
     # "TIP" pill
     pf = font(700, 40)
-    tw = d.textlength("TIP OF THE WEEK", font=pf)
+    label = T.get("label") or "TIP OF THE WEEK"
+    tw = d.textlength(label, font=pf)
     d.rounded_rectangle([pad, 150, pad + tw + 56, 150 + 76], radius=38, fill=(255, 255, 255))
-    d.text((pad + 28, 150 + 16), "TIP OF THE WEEK", font=pf, fill=a)
+    d.text((pad + 28, 150 + 16), label, font=pf, fill=a)
     # title, auto-sized
     for size in (118, 104, 92, 80, 70):
         tf = font(700, size)
