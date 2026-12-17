@@ -5,20 +5,15 @@
   {
    "type": "cover",
    "title": "Posts every week, *without having to think about it.*",
-   "sub": "Always Up to Date.",
-   "prices": [
-    "from €49/month"
-   ]
+   "sub": "Always Up to Date."
   },
   {
    "type": "package",
    "name": "Always Up to Date",
-   "price": "from €49/month",
    "items": [
-    "Posts every week",
+    "2 posts a week",
     "Website kept up to date",
     "You approve with a message",
-    "Useful tips when you have nothing to send",
     "Cancel anytime"
    ]
   },
@@ -27,10 +22,12 @@
    "eyebrow": "How it works",
    "title": "You only *say yes.*",
    "visual": "week",
-   "text": "We prepare posts and website updates, you approve with a message. When there's nothing to send, we keep the page alive with useful, genuine content."
+   "text": "No photos this week? We post a useful tip for your customers instead."
   },
   {
-   "type": "cta"
+   "type": "cta",
+   "title": "See what's *included.*",
+   "text": "Packages and prices are on our website."
   }
  ],
  "size": "big"

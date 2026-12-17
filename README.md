@@ -8,3 +8,6 @@ Ramo `social` del repository del sito: qui stanno solo le grafiche dei post e il
 
 Uso: `python3 tools/render.py specs/<post>.json 2026-12` (servono Playwright con Chromium e Pillow).
 URL pubblico: `https://raw.githubusercontent.com/viviamolarte-ai/ayositelab/social/<AAAA-MM>/<file>.jpg`
+
+- `piano-testi.json`: calendario e testi completi di tutti i post (17/12/2026). Nel piano editoriale c’è la stessa copia.
+- Prezzi: non si scrivono nei post; `compiti/redazione-9-17.md` è superato su prezzi e link inglese (il sito inglese è la pagina principale).

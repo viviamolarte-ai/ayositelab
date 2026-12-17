@@ -5,52 +5,46 @@
   {
    "type": "cover",
    "title": "Three ways to *join the circle.*",
-   "sub": "Three packages, one circle.",
-   "prices": [
-    "from €290",
-    "from €490",
-    "from €49/month"
-   ]
+   "sub": "Which one sounds like you?"
   },
   {
    "type": "package",
    "name": "Showcase Website",
-   "price": "from €290",
-   "text": "One page that looks great on mobile too.",
+   "text": "You need a page people can find.",
    "items": [
     "Your services",
     "Photos of your work",
     "Contacts and WhatsApp",
-    "Map",
-    "First draft in a few days"
+    "A map"
    ]
   },
   {
    "type": "package",
-   "badge": "Most popular",
    "name": "Website + Social",
-   "price": "from €490",
+   "text": "You want it all set up at once.",
    "items": [
-    "A multi-page website",
-    "Instagram set up",
-    "Facebook set up",
-    "Your first posts ready to go",
-    "A quote request form"
+    "Your website",
+    "Instagram and Facebook",
+    "The same look on all three",
+    "First month of social free"
    ]
   },
   {
    "type": "package",
    "name": "Always Up to Date",
-   "price": "from €49/month",
+   "text": "You have no time to post.",
    "items": [
-    "Posts every week",
-    "Website kept up to date",
+    "2 posts a week",
+    "Website updates",
     "You approve with a message",
     "Cancel anytime"
    ]
   },
   {
-   "type": "cta"
+   "type": "cta",
+   "title": "See what's *included.*",
+   "text": "Packages and prices are on our website."
   }
- ]
+ ],
+ "size": "big"
 }

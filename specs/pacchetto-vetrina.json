@@ -5,32 +5,31 @@
   {
    "type": "cover",
    "title": "A website that *works on mobile.*",
-   "sub": "Showcase Website.",
-   "prices": [
-    "from €290"
-   ]
+   "sub": "Showcase Website."
   },
   {
    "type": "package",
    "name": "Showcase Website",
-   "price": "from €290",
    "text": "One page, everything that matters.",
    "items": [
     "Your services",
     "Photos of your work",
     "Contacts and WhatsApp",
-    "Map",
-    "First draft in a few days"
+    "A map"
    ]
   },
   {
    "type": "text",
-   "eyebrow": "Who it's for",
-   "title": "For those *just starting out.*",
-   "text": "A clear page with what you do and how to reach you. Your first draft arrives within a few days."
+   "eyebrow": "How it goes",
+   "title": "From email *to live.*",
+   "visual": "timeline",
+   "text": "The first draft arrives within a few days. Your page goes live when you say yes."
   },
   {
-   "type": "cta"
+   "type": "cta",
+   "title": "See what's *included.*",
+   "text": "Packages and prices are on our website."
   }
- ]
+ ],
+ "size": "big"
 }

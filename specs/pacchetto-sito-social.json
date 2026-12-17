@@ -5,22 +5,16 @@
   {
    "type": "cover",
    "title": "Website and socials, *ready together.*",
-   "sub": "Website + Social.",
-   "prices": [
-    "from €490"
-   ]
+   "sub": "Website + Social."
   },
   {
    "type": "package",
-   "badge": "Most popular",
    "name": "Website + Social",
-   "price": "from €490",
    "items": [
-    "A multi-page website",
+    "Your website",
     "Instagram set up",
     "Facebook set up",
-    "Your first posts ready to go",
-    "A quote request form"
+    "First month of social free"
    ]
   },
   {
@@ -31,7 +25,9 @@
    "text": "Website, Instagram and Facebook share the same colours and style, so customers recognise you wherever they find you."
   },
   {
-   "type": "cta"
+   "type": "cta",
+   "title": "See what's *included.*",
+   "text": "Packages and prices are on our website."
   }
  ],
  "size": "big"

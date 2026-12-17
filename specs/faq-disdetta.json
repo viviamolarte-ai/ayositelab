@@ -1,0 +1,37 @@
+{
+ "post": "faq-disdetta",
+ "rubric": "faq",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "What if I *cancel?*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Short answer",
+   "title": "*It's yours.*",
+   "text": "Once your website is paid for, we give you all its files, with simple instructions to put it online wherever you like."
+  },
+  {
+   "type": "list",
+   "title": "What stays *with you.*",
+   "items": [
+    "Your website files",
+    "Your domain",
+    "Your social pages",
+    "Every post already published"
+   ]
+  },
+  {
+   "type": "text",
+   "eyebrow": "What stops",
+   "title": "Only the *monthly work.*",
+   "visual": "week",
+   "text": "New posts and website updates. That's all."
+  },
+  {
+   "type": "cta"
+  }
+ ],
+ "size": "big"
+}

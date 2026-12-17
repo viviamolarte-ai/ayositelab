@@ -1,0 +1,35 @@
+{
+ "post": "consiglio-recensioni",
+ "rubric": "tip",
+ "slides": [
+  {
+   "type": "cover",
+   "num": "05",
+   "title": "Ask for a review *the day you finish.*"
+  },
+  {
+   "type": "text",
+   "eyebrow": "Why that day",
+   "title": "They can *still see it.*",
+   "visual": "check",
+   "text": "The job is fresh and the customer is happy. Two weeks later, they have moved on."
+  },
+  {
+   "type": "list",
+   "title": "How to *ask.*",
+   "items": [
+    "Send the direct link",
+    "Keep the message short",
+    "Ask what they liked",
+    "Reply to every review",
+    "Never offer gifts for one"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Make good reviews *easy to find.*",
+   "text": "Website and socials, updated together.\nFree, no-obligation quote."
+  }
+ ],
+ "size": "big"
+}

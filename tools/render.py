@@ -382,7 +382,7 @@ def extra_vis(name):
                 '<div class="ans">Yes, go ahead.</div></div>')
     if name == "week":
         days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-        on = {1, 3, 5}
+        on = {1, 4}  # 2 post a settimana: martedi e venerdi
         return '<div class="wk">' + "".join(
             f'<div class="{"on" if k in on else ""}"><b>{d}</b><i></i></div>' for k, d in enumerate(days)) + '</div>'
     if name == "xmas":
@@ -531,9 +531,9 @@ def slide(spec, s, i, n, fmt, base):
         body = f'<h2>{rich(s["title"])}</h2><div class="circ">{steps_svg(s.get("active",0), w, h, spec.get("size") == "big")}</div>'
     elif t == "package":
         items = "".join(f"<div>{rich(x)}</div>" for x in s.get("items", []))
-        price = e(s["price"]).replace("from ", "<small>from</small>")
+        price = e(s.get("price")).replace("from ", "<small>from</small>")
         body = ((f'<div class="badge">{e(s["badge"])}</div>' if s.get("badge") else "") +
-                f'<h2>{rich(s["name"])}</h2><div class="price">{price}</div>' +
+                f'<h2>{rich(s["name"])}</h2>' + (f'<div class="price">{price}</div>' if price else "") +
                 (f'<p>{rich(s["text"])}</p>' if s.get("text") else "") + (f'<div class="items">{items}</div>' if items else ""))
     elif t == "cta":
         body = (f'<h1>{rich(s.get("title","Shall we join *the circle?*"))}</h1>'
