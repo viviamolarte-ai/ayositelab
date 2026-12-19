@@ -29,6 +29,7 @@ Tipi di slide:
 """
 import html, json, os, sys
 from playwright.sync_api import sync_playwright
+from scenes import scene_svg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUBRICS = {
@@ -278,6 +279,24 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 /* cta piena */
 .f45.big.cta .ring{width:900px;height:900px;right:-430px;bottom:-470px;border-width:110px}
 .f916.big.cta .ring{width:1100px;height:1100px;right:-520px;bottom:-760px;border-width:120px}
+/* illustrazioni di sfondo (tools/scenes.py) */
+.scn{position:absolute;z-index:1;pointer-events:none}
+.scn svg{width:100%;height:100%;display:block}
+.f45 .scn.top{width:450px;height:450px;right:40px;top:120px}
+.f916 .scn.top{width:700px;height:700px;right:40px;top:200px}
+.f45 .scn.tr{width:430px;height:430px;right:50px;top:130px}
+.f916 .scn.tr{width:380px;height:380px;right:50px;top:180px}
+.scn.br{opacity:.28;mix-blend-mode:multiply}
+.f45 .scn.br{width:620px;height:620px;right:-150px;bottom:-110px}
+.f916 .scn.br{width:820px;height:820px;right:-170px;bottom:240px}
+.scn.cta{z-index:1}
+.f45 .scn.cta{width:500px;height:500px;right:40px;bottom:90px}
+.f916 .scn.cta{width:440px;height:440px;right:60px;bottom:420px}
+.scn~.ring{display:none}
+.f45.sc-tr .scn.tr{width:340px;height:340px;right:40px;top:115px}
+.f45.sc-tr h1,.f45.sc-tr h2{max-width:590px}
+.f45.sc-tr.package h2{font-size:104px}
+.f916.sc-tr h1,.f916.sc-tr h2{max-width:500px}
 """
 
 
@@ -548,9 +567,13 @@ def slide(spec, s, i, n, fmt, base):
         theme += " big"
         if theme.startswith("cream"):
             deco += f'<div class="bgd bgd{i % 3}"><i></i><b></b></div>'
+    if s.get("scene"):
+        deco = f'<div class="scn {e(s.get("scene_pos","br"))}">{scene_svg(s["scene"])}</div>' + deco
     pg = f"{i} / {n}" if n > 1 else ""
     if t == "cover" and n > 1:
         pg = "Swipe →"
+    if s.get("scene"):
+        t += " sc-" + s.get("scene_pos", "br")
     return (f'<div class="s f{fmt} {theme} {rub} {t}" id="s{fmt}_{i}">{deco}<div class="safe">'
             f'<div class="hd"><img src="{logo}"><span class="tag">{e(label)}</span></div>'
             f'<div class="body">{body}</div>'

@@ -5,7 +5,9 @@
   {
    "type": "cover",
    "title": "Three ways to *join the circle.*",
-   "sub": "Which one sounds like you?"
+   "sub": "Which one sounds like you?",
+   "scene": "tre",
+   "scene_pos": "top"
   },
   {
    "type": "package",
@@ -16,7 +18,9 @@
     "Photos of your work",
     "Contacts and WhatsApp",
     "A map"
-   ]
+   ],
+   "scene": "negozio",
+   "scene_pos": "tr"
   },
   {
    "type": "package",
@@ -27,7 +31,9 @@
     "Instagram and Facebook",
     "The same look on all three",
     "First month of social free"
-   ]
+   ],
+   "scene": "dispositivi",
+   "scene_pos": "tr"
   },
   {
    "type": "package",
@@ -38,12 +44,16 @@
     "Website updates",
     "You approve with a message",
     "Cancel anytime"
-   ]
+   ],
+   "scene": "calendario",
+   "scene_pos": "tr"
   },
   {
    "type": "cta",
    "title": "See what's *included.*",
-   "text": "Packages and prices are on our website."
+   "text": "Packages and prices are on our website.",
+   "scene": "posta",
+   "scene_pos": "cta"
   }
  ],
  "size": "big"

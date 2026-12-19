@@ -5,7 +5,9 @@
   {
    "type": "cover",
    "title": "Posts every week, *without having to think about it.*",
-   "sub": "Always Up to Date."
+   "sub": "Always Up to Date.",
+   "scene": "calendario",
+   "scene_pos": "tr"
   },
   {
    "type": "package",
@@ -15,7 +17,9 @@
     "Website kept up to date",
     "You approve with a message",
     "Cancel anytime"
-   ]
+   ],
+   "scene": "megafono",
+   "scene_pos": "tr"
   },
   {
    "type": "text",
@@ -27,7 +31,9 @@
   {
    "type": "cta",
    "title": "See what's *included.*",
-   "text": "Packages and prices are on our website."
+   "text": "Packages and prices are on our website.",
+   "scene": "posta",
+   "scene_pos": "cta"
   }
  ],
  "size": "big"
