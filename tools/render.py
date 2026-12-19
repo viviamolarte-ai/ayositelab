@@ -297,6 +297,10 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .f45.sc-tr h1,.f45.sc-tr h2{max-width:590px}
 .f45.sc-tr.package h2{font-size:104px}
 .f916.sc-tr h1,.f916.sc-tr h2{max-width:500px}
+.big.cream.sc-tr,.big.cream.sc-top,.big.cream.sc-cta{background-image:none}
+.sc-tr.cover.tip h1{max-width:none}
+.sc-tr .bgd,.sc-top .bgd,.sc-cta .bgd{display:none}
+.f45.cream .scn.cta{width:360px;height:360px;right:20px;bottom:40px}
 """
 
 
@@ -568,7 +572,7 @@ def slide(spec, s, i, n, fmt, base):
         if theme.startswith("cream"):
             deco += f'<div class="bgd bgd{i % 3}"><i></i><b></b></div>'
     if s.get("scene"):
-        deco = f'<div class="scn {e(s.get("scene_pos","br"))}">{scene_svg(s["scene"])}</div>' + deco
+        deco = f'<div class="scn {e(s.get("scene_pos","br"))}">{scene_svg(s["scene"], theme)}</div>' + deco
     pg = f"{i} / {n}" if n > 1 else ""
     if t == "cover" and n > 1:
         pg = "Swipe →"

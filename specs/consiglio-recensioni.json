@@ -5,14 +5,18 @@
   {
    "type": "cover",
    "num": "05",
-   "title": "Ask for a review *the day you finish.*"
+   "title": "Ask for a review *the day you finish.*",
+   "scene": "recensione",
+   "scene_pos": "tr"
   },
   {
    "type": "text",
    "eyebrow": "Why that day",
    "title": "They can *still see it.*",
    "visual": "check",
-   "text": "The job is fresh and the customer is happy. Two weeks later, they have moved on."
+   "text": "The job is fresh and the customer is happy. Two weeks later, they have moved on.",
+   "scene": "stelle",
+   "scene_pos": "tr"
   },
   {
    "type": "list",
@@ -23,12 +27,16 @@
     "Ask what they liked",
     "Reply to every review",
     "Never offer gifts for one"
-   ]
+   ],
+   "scene": "dispositivi",
+   "scene_pos": "tr"
   },
   {
    "type": "cta",
    "title": "Make good reviews *easy to find.*",
-   "text": "Website and socials, updated together.\nFree, no-obligation quote."
+   "text": "Website and socials, updated together.\nFree, no-obligation quote.",
+   "scene": "posta",
+   "scene_pos": "cta"
   }
  ],
  "size": "big"

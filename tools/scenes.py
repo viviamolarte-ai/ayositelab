@@ -127,5 +127,45 @@ def _three():
 SCENES.update({"telefono-mappa": _phonemap, "megafono": _megaphone, "tre": _three})
 
 
-def scene_svg(name):
-    return f'<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">{SCENES[name]()}</svg>'
+def _star(cx, cy, r, fill):
+    import math
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.45
+        pts.append(f"{cx + rr*math.cos(a):.1f},{cy + rr*math.sin(a):.1f}")
+    return f'<polygon points="{" ".join(pts)}" fill="{fill}" stroke-linejoin="round"/>'
+
+
+def _review():
+    stars = "".join(_star(352 + i * 34, 196, 15, "#FF5B1F") for i in range(5))
+    return (f'''
+<rect x="290" y="60" width="250" height="480" rx="42" fill="{K}"/>
+<rect x="308" y="100" width="214" height="410" rx="18" fill="{C}"/>
+<circle cx="350" cy="146" r="22" fill="{L}"/><rect x="384" y="134" width="110" height="12" rx="6" fill="{K}" opacity=".6"/>
+<rect x="384" y="154" width="70" height="10" rx="5" fill="{K}" opacity=".3"/>''' + stars + f'''
+<rect x="330" y="230" width="170" height="12" rx="6" fill="{K}" opacity=".45"/>
+<rect x="330" y="252" width="140" height="12" rx="6" fill="{K}" opacity=".45"/>
+<rect x="330" y="296" width="170" height="74" rx="14" fill="{D}" opacity=".18"/>
+<rect x="346" y="314" width="110" height="10" rx="5" fill="{D}"/><rect x="346" y="334" width="80" height="10" rx="5" fill="{D}" opacity=".6"/>
+<rect x="330" y="400" width="170" height="54" rx="27" fill="{K}"/>
+<text x="415" y="434" text-anchor="middle" font-family="G" font-weight="700" font-size="22" fill="{C}">Leave a review</text>
+<path d="M60 230 h180 a26 26 0 0 1 26 26 v90 a26 26 0 0 1 -26 26 h-110 l-40 36 v-36 h-30 a26 26 0 0 1 -26 -26 v-90 a26 26 0 0 1 26 -26z" fill="#FF5B1F"/>'''
+            + _star(150, 300, 44, K) + _star(208, 300, 22, C) + _star(98, 300, 22, C))
+
+
+def _stars():
+    return (_star(170, 220, 120, "#FF5B1F") + _star(400, 170, 70, K) + _star(450, 380, 95, L)
+            + _star(240, 440, 55, D) + f'''
+<path d="M330 470 h200 a24 24 0 0 1 24 24 v40 a24 24 0 0 1 -24 24 h-160 l-30 26 v-26 h-10 a24 24 0 0 1 -24 -24 v-40 a24 24 0 0 1 24 -24z" fill="{K}"/>
+<text x="440" y="525" text-anchor="middle" font-family="G" font-weight="700" font-size="30" fill="{C}">Thank you!</text>''')
+
+
+SCENES.update({"recensione": _review, "stelle": _stars})
+
+
+def scene_svg(name, theme=""):
+    svg = SCENES[name]()
+    if theme.startswith("cream"):
+        svg = svg.replace(C, "#FFFFFF")
+    return f'<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">{svg}</svg>'
