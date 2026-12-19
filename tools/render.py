@@ -292,14 +292,16 @@ p{font-size:42px;line-height:1.3;max-width:860px}
 .scn.cta{z-index:1}
 .f45 .scn.cta{width:500px;height:500px;right:40px;bottom:90px}
 .f916 .scn.cta{width:440px;height:440px;right:60px;bottom:420px}
-.scn~.ring{display:none}
+.scn~.ring,.scn~.qmark{display:none}
 .f45.sc-tr .scn.tr{width:340px;height:340px;right:40px;top:115px}
 .f45.sc-tr h1,.f45.sc-tr h2{max-width:590px}
 .f45.sc-tr.package h2{font-size:104px}
 .f916.sc-tr h1,.f916.sc-tr h2{max-width:500px}
-.big.cream.sc-tr,.big.cream.sc-top,.big.cream.sc-cta{background-image:none}
+.big.cream.sc-tr,.big.cream.sc-top,.big.cream.sc-cta,.big.cream.sc-mid{background-image:none}
+.f45 .scn.mid{width:330px;height:330px;right:70px;top:330px}
+.f916 .scn.mid{width:420px;height:420px;right:70px;top:420px}
 .sc-tr.cover.tip h1{max-width:none}
-.sc-tr .bgd,.sc-top .bgd,.sc-cta .bgd{display:none}
+.sc-tr .bgd,.sc-top .bgd,.sc-cta .bgd,.sc-mid .bgd{display:none}
 .f45.cream .scn.cta{width:360px;height:360px;right:20px;bottom:40px}
 """
 

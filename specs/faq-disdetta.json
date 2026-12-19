@@ -4,13 +4,17 @@
  "slides": [
   {
    "type": "cover",
-   "title": "What if I *cancel?*"
+   "title": "What if I *cancel?*",
+   "scene": "casa",
+   "scene_pos": "top"
   },
   {
    "type": "text",
    "eyebrow": "Short answer",
    "title": "*It's yours.*",
-   "text": "Once your website is paid for, we give you all its files, with simple instructions to put it online wherever you like."
+   "text": "Once your website is paid for, we give you all its files, with simple instructions to put it online wherever you like.",
+   "scene": "cartella-chiave",
+   "scene_pos": "top"
   },
   {
    "type": "list",
@@ -20,17 +24,23 @@
     "Your domain",
     "Your social pages",
     "Every post already published"
-   ]
+   ],
+   "scene": "dispositivi",
+   "scene_pos": "tr"
   },
   {
    "type": "text",
    "eyebrow": "What stops",
    "title": "Only the *monthly work.*",
    "visual": "week",
-   "text": "New posts and website updates. That's all."
+   "text": "New posts and website updates. That's all.",
+   "scene": "megafono",
+   "scene_pos": "mid"
   },
   {
-   "type": "cta"
+   "type": "cta",
+   "scene": "posta",
+   "scene_pos": "cta"
   }
  ],
  "size": "big"

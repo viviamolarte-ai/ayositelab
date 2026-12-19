@@ -164,6 +164,38 @@ def _stars():
 SCENES.update({"recensione": _review, "stelle": _stars})
 
 
+def _folder_key():
+    return f'''
+<rect x="70" y="170" width="200" height="60" rx="18" fill="{D}"/>
+<rect x="70" y="200" width="420" height="300" rx="26" fill="{D}"/>
+<rect x="110" y="140" width="300" height="200" rx="14" fill="{C}" transform="rotate(-5 260 240)"/>
+<rect x="140" y="170" width="150" height="16" rx="8" fill="{K}" opacity=".55" transform="rotate(-5 260 240)"/>
+<rect x="140" y="200" width="210" height="12" rx="6" fill="{K}" opacity=".3" transform="rotate(-5 260 240)"/>
+<text x="150" y="285" font-family="GM" font-size="30" fill="{D}" transform="rotate(-5 260 240)">index.html</text>
+<rect x="70" y="260" width="420" height="240" rx="26" fill="#FF5B1F"/>
+<rect x="70" y="260" width="420" height="240" rx="26" fill="{L}" opacity=".55"/>
+<g transform="rotate(-30 430 420)">
+<circle cx="430" cy="420" r="70" fill="{K}"/><circle cx="430" cy="420" r="28" fill="{C}"/>
+<rect x="490" y="405" width="110" height="30" rx="8" fill="{K}"/>
+<rect x="560" y="430" width="18" height="34" rx="4" fill="{K}"/><rect x="530" y="430" width="18" height="24" rx="4" fill="{K}"/>
+</g>'''
+
+
+def _house():
+    return f'''
+<path d="M300 90 l220 180 h-60 v240 h-320 v-240 h-60z" fill="{K}"/>
+<rect x="170" y="290" width="260" height="210" fill="{C}"/>
+<rect x="190" y="310" width="100" height="80" rx="8" fill="{L}"/>
+<rect x="320" y="330" width="90" height="170" rx="8" fill="#FF5B1F"/>
+<circle cx="395" cy="420" r="8" fill="{K}"/>
+<rect x="210" y="190" width="180" height="56" rx="28" fill="#FF5B1F"/>
+<text x="300" y="227" text-anchor="middle" font-family="G" font-weight="700" font-size="26" fill="{K}">YOURS</text>
+<path d="M60 510 h480" stroke="{D}" stroke-width="20" stroke-linecap="round"/>'''
+
+
+SCENES.update({"cartella-chiave": _folder_key, "casa": _house})
+
+
 def scene_svg(name, theme=""):
     svg = SCENES[name]()
     if theme.startswith("cream"):
